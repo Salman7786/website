@@ -3,11 +3,40 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TrueCloudArabia – Cloud & Technology Solutions</title>
+  <title>TrueCloud Arabia | Cloud Migration &amp; Oracle Experts in Bahrain, Saudi Arabia &amp; the GCC</title>
+  <meta name="description" content="Bahrain-based cloud consultancy led by a former AWS engineer. Cloud migration, Oracle EBS &amp; database upgrades, DevOps and custom applications for companies in Bahrain, Saudi Arabia, UAE, Kuwait, Qatar and Oman." />
+  <meta name="keywords" content="cloud migration Bahrain, AWS consultant Bahrain, cloud migration Saudi Arabia, AWS Saudi region migration, Oracle EBS migration AWS, Oracle database upgrade GCC, DevOps Bahrain, IT contracting Bahrain" />
+  <link rel="canonical" href="https://truecloudarabia.com/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="TrueCloud Arabia | Cloud Migration &amp; Oracle Experts for the GCC" />
+  <meta property="og:description" content="Move to AWS in Bahrain, the UAE or Saudi Arabia with a team led by a former AWS engineer. Free consultation." />
+  <meta property="og:url" content="https://truecloudarabia.com/" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 48'%3E%3Cpath d='M14 40a11 11 0 0 1 1-21.9A15 15 0 0 1 44 22a9 9 0 0 1-1 18z' fill='%230A2540' stroke='%232DD4BF' stroke-width='4' stroke-linejoin='round'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=Cairo:wght@600;700&display=swap" rel="stylesheet" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "TrueCloud Arabia W.L.L.",
+    "alternateName": "تروكلاود العربية ذ.م.م",
+    "url": "https://truecloudarabia.com/",
+    "email": "info@truecloudarabia.com",
+    "telephone": "+973 3378 6004",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "No 11, Bldg 484, Rd 4114",
+      "addressLocality": "Riffa / Al Buhair",
+      "postalCode": "941",
+      "addressCountry": "BH"
+    },
+    "areaServed": ["Bahrain", "Saudi Arabia", "United Arab Emirates", "Kuwait", "Qatar", "Oman"],
+    "knowsAbout": ["Cloud migration", "Amazon Web Services", "Oracle E-Business Suite", "Oracle Database", "DevOps", "Application modernization"]
+  }
+  </script>
+
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -19,796 +48,618 @@
       --accent-dk: #0F766E;  /* teal on light backgrounds */
       --white:     #F7F9FB;
       --mist:      #EEF3F7;
-      --gray:      #5B6B80;
+      --line:      #D5DCE4;
+      --muted:     #4A5B70;
       --text:      #0A2540;
+      --head: 'Space Grotesk', system-ui, sans-serif;
+      --body: 'Inter', system-ui, sans-serif;
     }
 
     html { scroll-behavior: smooth; }
+    body { font-family: var(--body); background: var(--white); color: var(--text); overflow-x: hidden; line-height: 1.6; }
+    a { color: var(--accent-dk); }
+    .wrap { max-width: 1200px; margin: 0 auto; padding: 0 5vw; }
+    section { padding: 96px 0; }
+    .ar { font-family: 'Cairo', sans-serif; direction: rtl; }
 
-    body {
-      font-family: 'Inter', sans-serif;
-      background: var(--white);
-      color: var(--text);
-      overflow-x: hidden;
-    }
+    /* ── Buttons ── */
+    .btn { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 26px; border-radius: 8px; font-weight: 600; font-size: 0.95rem; text-decoration: none; transition: transform .2s, background .2s, border-color .2s; }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { background: var(--accent); color: var(--navy); }
+    .btn-primary:hover { background: var(--accent-lt); }
+    .btn-ghost { border: 1.5px solid rgba(45,212,191,0.5); color: var(--accent); }
+    .btn-ghost:hover { border-color: var(--accent); background: rgba(45,212,191,0.08); }
+    .btn svg { width: 18px; height: 18px; flex: none; }
 
-    /* ── NAV ── */
-    nav {
-      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 0 5vw;
-      height: 72px;
-      background: rgba(10,37,64,0.92);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid rgba(45,212,191,0.2);
-    }
-    .nav-logo {
-      display: flex; align-items: center; gap: 12px; text-decoration: none;
-    }
-    .nav-logo-icon {
-      width: 42px; height: 36px;
-    }
-    .nav-logo-text {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 1.35rem; font-weight: 700;
-      color: var(--white);
-      letter-spacing: -0.01em;
-    }
-    .nav-logo-text span { color: var(--accent); }
-    .nav-links {
-      display: flex; gap: 36px; list-style: none;
-    }
-    .nav-links a {
-      color: rgba(247,249,251,0.75);
-      text-decoration: none; font-size: 0.88rem;
-      font-weight: 500; letter-spacing: 0.04em;
-      text-transform: uppercase;
-      transition: color 0.2s;
-    }
+    /* ── Nav ── */
+    nav { position: fixed; inset: 0 0 auto 0; z-index: 100; height: 72px; background: rgba(10,37,64,0.94); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(45,212,191,0.15); }
+    nav .wrap { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .logo { display: flex; align-items: center; gap: 12px; text-decoration: none; color: #fff; font-family: var(--head); font-weight: 700; font-size: 1.35rem; letter-spacing: -0.01em; }
+    .logo span { color: var(--accent); }
+    .logo svg { width: 42px; height: 36px; flex: none; }
+    .nav-links { display: flex; align-items: center; gap: 30px; list-style: none; }
+    .nav-links a { color: rgba(247,249,251,0.78); text-decoration: none; font-size: 0.9rem; font-weight: 500; }
     .nav-links a:hover { color: var(--accent); }
-    .nav-cta {
-      background: var(--accent); color: var(--navy) !important;
-      padding: 8px 22px; border-radius: 4px;
-      font-weight: 600 !important;
-    }
-    .nav-cta:hover { background: var(--accent-lt) !important; color: var(--navy) !important; }
+    .nav-links .btn { color: var(--navy); min-height: 42px; padding: 0 20px; }
+    .nav-mobile { display: none; position: relative; }
+    .nav-mobile summary { list-style: none; cursor: pointer; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 8px; border: 1px solid rgba(45,212,191,0.35); color: var(--accent); }
+    .nav-mobile summary::-webkit-details-marker { display: none; }
+    .nav-mobile ul { position: absolute; right: 0; top: 54px; width: 230px; list-style: none; background: var(--navy); border: 1px solid rgba(45,212,191,0.25); border-radius: 10px; padding: 8px; }
+    .nav-mobile li a { display: block; padding: 12px 14px; color: #fff; text-decoration: none; border-radius: 6px; }
+    .nav-mobile li a:hover { background: rgba(45,212,191,0.1); }
+    @media (max-width: 960px) { .nav-links { display: none; } .nav-mobile { display: block; } }
 
-    /* ── HERO ── */
-    #hero {
-      position: relative; overflow: hidden;
-      min-height: 100vh;
-      display: flex; align-items: center;
-      background: var(--navy);
-      padding: 120px 5vw 80px;
-    }
+    /* ── Hero ── */
+    #hero { position: relative; overflow: hidden; background: var(--navy); color: #fff; padding: 150px 0 0; }
+    #hero::before { content: ''; position: absolute; inset: 0; opacity: .5; background-image: radial-gradient(rgba(45,212,191,0.18) 1px, transparent 1px); background-size: 28px 28px; }
+    #hero::after { content: ''; position: absolute; right: -12vw; top: 46%; transform: translateY(-50%); width: 62vw; height: 62vw; max-width: 720px; max-height: 720px; pointer-events: none;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Cg fill='none' stroke='%232DD4BF' stroke-width='1.5'%3E%3Ccircle cx='200' cy='200' r='60' opacity='.35'/%3E%3Ccircle cx='200' cy='200' r='120' opacity='.25'/%3E%3Ccircle cx='200' cy='200' r='180' opacity='.15'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat; }
+    .hero-inner { position: relative; z-index: 2; max-width: 760px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 10px; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); margin-bottom: 22px; }
+    .eyebrow i { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px rgba(45,212,191,0.2); }
+    h1 { font-family: var(--head); font-size: clamp(2.4rem, 5.4vw, 4.2rem); line-height: 1.06; letter-spacing: -0.025em; margin-bottom: 24px; }
+    h1 em { font-style: normal; color: var(--accent); }
+    .hero-sub { font-size: 1.12rem; color: rgba(247,249,251,0.78); max-width: 620px; margin-bottom: 36px; }
+    .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+    .hero-ar { margin-top: 28px; font-size: 1.05rem; color: rgba(247,249,251,0.6); text-align: left; }
+    .proof { position: relative; z-index: 2; margin-top: 72px; border-top: 1px solid rgba(45,212,191,0.18); display: grid; grid-template-columns: repeat(4, 1fr); }
+    .proof div { padding: 28px 24px 32px 0; }
+    .proof div + div { padding-left: 24px; border-left: 1px solid rgba(45,212,191,0.14); }
+    .proof strong { display: block; font-family: var(--head); font-size: 1.15rem; color: #fff; margin-bottom: 4px; }
+    .proof span { font-size: 0.88rem; color: rgba(247,249,251,0.6); }
+    @media (max-width: 900px) { .proof { grid-template-columns: 1fr 1fr; } .proof div:nth-child(3) { padding-left: 0; border-left: 0; } .proof div { border-top: 1px solid rgba(45,212,191,0.14); } }
+    @media (max-width: 520px) { .proof { grid-template-columns: 1fr; } .proof div, .proof div + div { padding-left: 0; border-left: 0; } }
 
-    /* Arabic geometric pattern SVG background */
-    #hero-pattern {
-      position: absolute; inset: 0;
-      opacity: 0.5;
-      background-image: radial-gradient(rgba(45,212,191,0.18) 1px, transparent 1px);
-      background-size: 28px 28px;
-    }
+    /* ── Section headings ── */
+    .tag { font-size: 0.76rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent-dk); margin-bottom: 14px; }
+    h2 { font-family: var(--head); font-size: clamp(1.9rem, 3.6vw, 2.8rem); line-height: 1.12; letter-spacing: -0.02em; margin-bottom: 16px; }
+    .intro { font-size: 1.06rem; color: var(--muted); max-width: 640px; }
+    .head { margin-bottom: 52px; }
+    .dark { background: var(--navy); color: #fff; }
+    .dark .tag { color: var(--accent); }
+    .dark .intro { color: rgba(247,249,251,0.7); }
 
-    /* Glowing orb */
-    #hero::after {
-      content: '';
-      position: absolute; right: -10vw; top: 50%; transform: translateY(-50%);
-      width: 60vw; height: 60vw; max-width: 700px; max-height: 700px;
-      border-radius: 50%;
-      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Cg fill='none' stroke='%232DD4BF' stroke-width='1.5'%3E%3Ccircle cx='200' cy='200' r='60' opacity='.35'/%3E%3Ccircle cx='200' cy='200' r='120' opacity='.25'/%3E%3Ccircle cx='200' cy='200' r='180' opacity='.15'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat;
-      pointer-events: none;
-    }
+    /* ── Countries ── */
+    .countries { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+    @media (max-width: 1000px) { .countries { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 600px) { .countries { grid-template-columns: 1fr; } }
+    .country { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 28px 24px; display: flex; flex-direction: column; }
+    .country.hq { border-color: var(--accent-dk); box-shadow: 0 0 0 1px var(--accent-dk) inset; }
+    .country .flagline { display: flex; flex-direction: column-reverse; align-items: flex-start; gap: 10px; min-height: 76px; justify-content: flex-end; margin-bottom: 12px; }
+    .country h3 { font-family: var(--head); font-size: 1.3rem; }
+    .pill { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; background: rgba(45,212,191,0.16); color: var(--accent-dk); }
+    .country p { font-size: 0.93rem; color: var(--muted); margin-bottom: 14px; }
+    .country ul { list-style: none; font-size: 0.9rem; display: grid; gap: 8px; margin-top: auto; }
+    .country li { display: flex; gap: 10px; align-items: flex-start; }
+    .country li svg { width: 18px; height: 18px; flex: none; margin-top: 3px; }
 
-    .hero-content { position: relative; z-index: 2; max-width: 680px; }
-    .hero-eyebrow {
-      display: inline-block;
-      font-size: 0.78rem; font-weight: 600;
-      letter-spacing: 0.2em; text-transform: uppercase;
-      color: var(--accent); margin-bottom: 24px;
-      border-left: 3px solid var(--accent); padding-left: 12px;
-    }
-    .hero-headline {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: clamp(2.4rem, 5vw, 4rem);
-      font-weight: 700; line-height: 1.1; letter-spacing: -0.02em;
-      color: var(--white); margin-bottom: 24px;
-    }
-    .hero-headline em { color: var(--accent); font-style: normal; }
-    .hero-sub {
-      font-size: 1.1rem; font-weight: 300; line-height: 1.75;
-      color: rgba(247,249,251,0.7); margin-bottom: 44px; max-width: 540px;
-    }
-    .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; }
-    .btn-primary {
-      background: var(--accent); color: var(--navy);
-      padding: 14px 32px; border-radius: 8px;
-      font-weight: 600; font-size: 0.95rem;
-      text-decoration: none; transition: background 0.2s, transform 0.2s;
-      letter-spacing: 0.02em;
-    }
-    .btn-primary:hover { background: var(--accent-lt); transform: translateY(-2px); }
-    .btn-ghost {
-      border: 1.5px solid rgba(45,212,191,0.5); color: var(--accent);
-      padding: 14px 32px; border-radius: 8px;
-      font-weight: 500; font-size: 0.95rem;
-      text-decoration: none; transition: border-color 0.2s, background 0.2s;
-    }
-    .btn-ghost:hover { border-color: var(--accent); background: rgba(45,212,191,0.07); }
+    /* ── Offers ── */
+    .offers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    @media (max-width: 1000px) { .offers { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 640px) { .offers { grid-template-columns: 1fr; } }
+    .offer { background: rgba(255,255,255,0.04); border: 1px solid rgba(45,212,191,0.18); border-radius: 12px; padding: 30px 28px; display: flex; flex-direction: column; transition: border-color .2s, transform .2s; }
+    .offer:hover { border-color: rgba(45,212,191,0.55); transform: translateY(-3px); }
+    .offer.featured { background: rgba(45,212,191,0.08); border-color: var(--accent); }
+    .offer .icon { width: 48px; height: 48px; border-radius: 10px; background: rgba(45,212,191,0.12); display: grid; place-items: center; margin-bottom: 20px; }
+    .offer .icon svg { width: 24px; height: 24px; }
+    .offer h3 { font-family: var(--head); font-size: 1.22rem; margin-bottom: 10px; }
+    .offer p { font-size: 0.93rem; color: rgba(247,249,251,0.72); margin-bottom: 18px; }
+    .offer .who { margin-top: auto; font-size: 0.82rem; color: var(--accent); font-weight: 500; }
+    .offer .badge { align-self: flex-start; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; background: var(--accent); color: var(--navy); padding: 4px 10px; border-radius: 999px; margin-bottom: 16px; }
 
-    .hero-stats {
-      position: relative; z-index: 2;
-      display: flex; gap: 0; margin-top: 72px;
-      border-top: 1px solid rgba(45,212,191,0.2); padding-top: 36px;
-      flex-wrap: wrap;
-    }
-    .stat {
-      flex: 1 1 160px; padding-right: 36px;
-      border-right: 1px solid rgba(45,212,191,0.15);
-      margin-right: 36px;
-    }
-    .stat:last-child { border-right: none; margin-right: 0; }
-    .stat-num {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 2.4rem; font-weight: 700;
-      color: var(--accent); line-height: 1;
-      margin-bottom: 6px;
-    }
-    .stat-label { font-size: 0.82rem; color: rgba(247,249,251,0.55); letter-spacing: 0.05em; text-transform: uppercase; }
+    /* ── Specialty ── */
+    .split { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+    @media (max-width: 900px) { .split { grid-template-columns: 1fr; gap: 40px; } }
+    .checks { list-style: none; display: grid; gap: 14px; margin-top: 28px; }
+    .checks li { display: flex; gap: 12px; font-size: 0.98rem; }
+    .checks svg { width: 22px; height: 22px; flex: none; margin-top: 1px; }
+    .panel { background: var(--navy); color: #fff; border-radius: 16px; padding: 36px; position: relative; overflow: hidden; }
+    .panel h3 { font-family: var(--head); font-size: 1.15rem; margin-bottom: 20px; color: var(--accent); }
+    .stack { display: grid; gap: 12px; }
+    .stack div { display: flex; justify-content: space-between; gap: 16px; padding: 14px 16px; background: rgba(255,255,255,0.05); border: 1px solid rgba(45,212,191,0.16); border-radius: 8px; font-size: 0.92rem; }
+    .stack div span:last-child { color: var(--accent); text-align: right; }
+    .arrow { text-align: center; color: var(--accent); font-size: 1.2rem; line-height: 1; }
 
-    /* ── SECTION COMMON ── */
-    section { padding: 100px 5vw; }
-    .section-tag {
-      font-size: 0.75rem; font-weight: 600;
-      letter-spacing: 0.2em; text-transform: uppercase;
-      color: var(--accent-dk); margin-bottom: 14px;
-    }
-    .section-title {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
-      font-weight: 700; line-height: 1.15; letter-spacing: -0.015em;
-      color: var(--navy); margin-bottom: 18px;
-    }
-    .section-intro {
-      font-size: 1.05rem; line-height: 1.8;
-      color: #4A6070; max-width: 580px;
-    }
+    /* ── Industries ── */
+    .chips { display: flex; flex-wrap: wrap; gap: 12px; }
+    .chip { display: inline-flex; align-items: center; gap: 10px; padding: 12px 18px; border: 1px solid var(--line); border-radius: 999px; background: #fff; font-weight: 500; font-size: 0.95rem; }
+    .chip svg { width: 18px; height: 18px; }
 
-    /* ── SERVICES ── */
-    #services { background: var(--white); }
-    .services-header { margin-bottom: 60px; }
+    /* ── Product ── */
+    .product { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 44px; display: grid; grid-template-columns: 1.3fr 1fr; gap: 48px; align-items: center; }
+    @media (max-width: 900px) { .product { grid-template-columns: 1fr; padding: 32px 24px; } }
+    .product .mock { background: var(--mist); border-radius: 12px; border: 1px solid var(--line); padding: 18px; display: grid; gap: 10px; }
+    .mock .bar { height: 12px; border-radius: 6px; background: var(--line); }
+    .mock .row { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 10px; }
+    .mock .row div { height: 34px; border-radius: 6px; background: #fff; border: 1px solid var(--line); }
+    .mock .row div:first-child { border-left: 3px solid var(--accent-dk); }
 
-    .services-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-      gap: 28px;
-    }
-    .service-card {
-      background: #fff;
-      border: 1px solid #DDE6EF;
-      border-radius: 8px;
-      padding: 36px 32px;
-      transition: box-shadow 0.25s, transform 0.25s, border-color 0.25s;
-      position: relative; overflow: hidden;
-    }
-    .service-card::before {
-      content: '';
-      position: absolute; top: 0; left: 0; right: 0; height: 3px;
-      background: var(--accent);
-      opacity: 0; transition: opacity 0.25s;
-    }
-    .service-card:hover {
-      box-shadow: 0 16px 48px rgba(10,37,64,0.1);
-      transform: translateY(-4px);
-      border-color: rgba(45,212,191,0.35);
-    }
-    .service-card:hover::before { opacity: 1; }
-    .service-icon {
-      width: 52px; height: 52px; margin-bottom: 22px;
-      background: rgba(45,212,191,0.14);
-      border-radius: 10px;
-      display: flex; align-items: center; justify-content: center;
-    }
-    .service-icon svg { width: 26px; height: 26px; }
-    .service-card h3 {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 1.2rem; font-weight: 600;
-      color: var(--navy); margin-bottom: 12px;
-    }
-    .service-card p {
-      font-size: 0.92rem; line-height: 1.75; color: #5A7080;
-    }
-    .service-link {
-      display: inline-flex; align-items: center; gap: 6px;
-      margin-top: 20px; font-size: 0.85rem; font-weight: 600;
-      color: var(--accent-dk); text-decoration: none;
-      letter-spacing: 0.03em;
-    }
-    .service-link:hover { gap: 10px; }
+    /* ── Process ── */
+    .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; counter-reset: s; }
+    @media (max-width: 900px) { .steps { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 560px) { .steps { grid-template-columns: 1fr; } }
+    .step { padding: 28px 24px; border-radius: 12px; border: 1px solid rgba(45,212,191,0.18); background: rgba(255,255,255,0.03); }
+    .step::before { counter-increment: s; content: '0' counter(s); display: block; font-family: var(--head); font-size: 2rem; font-weight: 700; color: var(--accent); margin-bottom: 12px; }
+    .step h3 { font-family: var(--head); font-size: 1.12rem; margin-bottom: 8px; }
+    .step p { font-size: 0.9rem; color: rgba(247,249,251,0.7); }
 
-    /* ── WHY US ── */
-    #why {
-      background: var(--navy);
-      position: relative; overflow: hidden;
-    }
-    #why::before {
-      content: ''; position: absolute; inset: 0;
-      opacity: 0.04;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Cpath d='M40 5L75 25V55L40 75L5 55V25Z' fill='none' stroke='%232DD4BF' stroke-width='1'/%3E%3C/svg%3E");
-      background-size: 80px 80px;
-    }
-    #why .section-title { color: var(--white); }
-    #why .section-intro { color: rgba(247,249,251,0.6); }
+    /* ── Founder ── */
+    .founder { display: grid; grid-template-columns: 220px 1fr; gap: 48px; align-items: center; }
+    @media (max-width: 760px) { .founder { grid-template-columns: 1fr; gap: 28px; } }
+    .avatar { width: 220px; aspect-ratio: 1; border-radius: 16px; background: var(--navy); display: grid; place-items: center; position: relative; overflow: hidden; }
+    .avatar span { font-family: var(--head); font-size: 4rem; font-weight: 700; color: var(--accent); }
+    .avatar::after { content: ''; position: absolute; inset: -40%; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Cg fill='none' stroke='%232DD4BF' stroke-width='2'%3E%3Ccircle cx='200' cy='200' r='90' opacity='.3'/%3E%3Ccircle cx='200' cy='200' r='150' opacity='.18'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat; }
+    blockquote { font-family: var(--head); font-size: clamp(1.25rem, 2.2vw, 1.6rem); line-height: 1.35; margin-bottom: 20px; }
+    .founder .name { font-weight: 600; }
+    .founder .role { color: var(--muted); font-size: 0.95rem; }
 
-    .why-grid {
-      display: grid; grid-template-columns: 1fr 1fr;
-      gap: 48px; margin-top: 60px; position: relative; z-index: 1;
-    }
-    @media (max-width: 768px) { .why-grid { grid-template-columns: 1fr; } }
-    .why-item { display: flex; gap: 20px; align-items: flex-start; }
-    .why-num {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 2.2rem; font-weight: 700;
-      color: rgba(45,212,191,0.25); line-height: 1;
-      min-width: 48px; padding-top: 4px;
-    }
-    .why-item h4 {
-      font-size: 1.05rem; font-weight: 600;
-      color: var(--white); margin-bottom: 8px;
-    }
-    .why-item p { font-size: 0.9rem; line-height: 1.75; color: rgba(247,249,251,0.55); }
+    /* ── FAQ ── */
+    .faq { display: grid; gap: 12px; max-width: 860px; }
+    .faq details { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 0 22px; }
+    .faq summary { cursor: pointer; list-style: none; padding: 20px 0; font-weight: 600; display: flex; justify-content: space-between; gap: 16px; }
+    .faq summary::-webkit-details-marker { display: none; }
+    .faq summary::after { content: '+'; color: var(--accent-dk); font-size: 1.4rem; line-height: 1; }
+    .faq details[open] summary::after { content: '−'; }
+    .faq details p { padding: 0 0 20px; color: var(--muted); font-size: 0.96rem; }
 
-    /* ── PARTNERS (Cloud Platforms) ── */
-    #platforms {
-      background: var(--mist);
-      text-align: center; padding: 60px 5vw;
-    }
-    .platform-label {
-      font-size: 0.75rem; letter-spacing: 0.18em; text-transform: uppercase;
-      color: var(--gray); margin-bottom: 36px; font-weight: 500;
-    }
-    .platform-logos {
-      display: flex; align-items: center; justify-content: center;
-      flex-wrap: wrap; gap: 48px;
-    }
-    .platform-logo {
-      font-family: 'Inter', sans-serif;
-      font-weight: 700; font-size: 1.15rem;
-      color: #8A9BB0; letter-spacing: 0.02em;
-      transition: color 0.2s;
-    }
-    .platform-logo:hover { color: var(--navy2); }
+    /* ── Contact ── */
+    .contact { display: grid; grid-template-columns: 1fr 1.25fr; gap: 64px; align-items: start; }
+    @media (max-width: 900px) { .contact { grid-template-columns: 1fr; gap: 40px; } }
+    .cdetails { display: grid; gap: 18px; margin-top: 32px; }
+    .cd { display: flex; gap: 14px; align-items: flex-start; }
+    .cd .ic { width: 42px; height: 42px; border-radius: 10px; background: rgba(45,212,191,0.14); display: grid; place-items: center; flex: none; }
+    .cd .ic svg { width: 19px; height: 19px; }
+    .cd h4 { font-size: 0.76rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent-dk); margin-bottom: 2px; }
+    .cd p, .cd a { font-size: 0.96rem; color: var(--text); text-decoration: none; }
+    .cd a:hover { color: var(--accent-dk); text-decoration: underline; }
+    .form { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 40px 36px; box-shadow: 0 8px 32px rgba(10,37,64,0.06); }
+    @media (max-width: 560px) { .form { padding: 28px 20px; } }
+    .form h3 { font-family: var(--head); font-size: 1.4rem; margin-bottom: 6px; }
+    .form > p { color: var(--muted); font-size: 0.92rem; margin-bottom: 24px; }
+    .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    @media (max-width: 560px) { .row2 { grid-template-columns: 1fr; } }
+    .fg { margin-bottom: 16px; }
+    .fg label { display: block; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--navy2); margin-bottom: 6px; }
+    .fg input, .fg select, .fg textarea { width: 100%; padding: 12px 14px; min-height: 46px; border: 1.5px solid #C9D3DE; border-radius: 8px; font: inherit; font-size: 0.95rem; color: var(--text); background: #FAFBFC; outline: none; transition: border-color .2s, box-shadow .2s; }
+    .fg input:focus, .fg select:focus, .fg textarea:focus { border-color: var(--accent-dk); box-shadow: 0 0 0 3px rgba(15,118,110,0.15); background: #fff; }
+    .fg textarea { resize: vertical; min-height: 110px; }
+    .form-submit { width: 100%; min-height: 52px; background: var(--navy); color: var(--accent); border: none; border-radius: 8px; cursor: pointer; font: inherit; font-weight: 600; font-size: 0.98rem; letter-spacing: 0.04em; text-transform: uppercase; transition: background .2s; margin-top: 4px; }
+    .form-submit:hover { background: var(--navy2); }
+    .form-submit:disabled { opacity: .6; cursor: not-allowed; }
+    .form-status { margin-top: 14px; padding: 12px 16px; border-radius: 8px; font-size: 0.92rem; display: none; }
+    .form-status.success { display: block; background: #E7F6EC; color: #1E6B34; border: 1px solid #A9DDB8; }
+    .form-status.error { display: block; background: #FDECEC; color: #A61B1B; border: 1px solid #F2B1B1; }
+    .privacy { font-size: 0.8rem; color: var(--muted); margin-top: 12px; }
 
-    /* ── CONTACT ── */
-    #contact { background: var(--white); }
-    .contact-wrap {
-      display: grid; grid-template-columns: 1fr 1.2fr; gap: 80px; align-items: start;
-    }
-    @media (max-width: 900px) { .contact-wrap { grid-template-columns: 1fr; gap: 48px; } }
+    /* ── Footer ── */
+    footer { background: var(--navy); color: rgba(247,249,251,0.65); padding: 64px 0 32px; }
+    .ftop { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 44px; }
+    @media (max-width: 900px) { .ftop { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 560px) { .ftop { grid-template-columns: 1fr; } }
+    footer h5 { font-size: 0.76rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent); margin-bottom: 16px; }
+    footer ul { list-style: none; display: grid; gap: 10px; font-size: 0.9rem; }
+    footer a { color: rgba(247,249,251,0.65); text-decoration: none; }
+    footer a:hover { color: #fff; }
+    .fbrand p { font-size: 0.9rem; margin-top: 16px; max-width: 300px; }
+    .fbrand .ar { margin-top: 12px; font-size: 1.05rem; color: #fff; text-align: left; }
+    .fbottom { border-top: 1px solid rgba(255,255,255,0.08); padding-top: 24px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-size: 0.84rem; color: rgba(247,249,251,0.5); }
 
-    .contact-info h2 {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: clamp(1.6rem, 3vw, 2.4rem);
-      color: var(--navy); margin-bottom: 18px; font-weight: 700;
-    }
-    .contact-info p {
-      font-size: 0.97rem; line-height: 1.8; color: #5A7080; margin-bottom: 36px;
-    }
-    .contact-info p.section-tag { font-size: 0.75rem; line-height: 1.4; color: var(--accent-dk); margin-bottom: 14px; }
-    .contact-detail {
-      display: flex; align-items: flex-start; gap: 14px;
-      margin-bottom: 20px;
-    }
-    .contact-detail-icon {
-      width: 40px; height: 40px; border-radius: 8px; flex-shrink: 0;
-      background: rgba(45,212,191,0.14);
-      display: flex; align-items: center; justify-content: center;
-    }
-    .contact-detail-icon svg { width: 18px; height: 18px; }
-    .contact-detail h5 {
-      font-size: 0.78rem; text-transform: uppercase;
-      letter-spacing: 0.12em; color: var(--accent-dk);
-      font-weight: 600; margin-bottom: 4px;
-    }
-    .contact-detail p { font-size: 0.9rem; color: var(--text); line-height: 1.5; margin: 0; }
-
-    /* Form */
-    .contact-form {
-      background: #fff;
-      border: 1px solid #DDE6EF;
-      border-radius: 10px; padding: 44px 40px;
-      box-shadow: 0 8px 32px rgba(10,37,64,0.06);
-    }
-    .contact-form h3 {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 1.35rem; font-weight: 600;
-      color: var(--navy); margin-bottom: 28px;
-    }
-    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-    @media (max-width: 600px) { .form-row { grid-template-columns: 1fr; } }
-    .form-group { margin-bottom: 18px; }
-    .form-group label {
-      display: block; font-size: 0.8rem; font-weight: 600;
-      letter-spacing: 0.06em; text-transform: uppercase;
-      color: var(--navy2); margin-bottom: 7px;
-    }
-    .form-group input,
-    .form-group select,
-    .form-group textarea {
-      width: 100%; padding: 12px 16px;
-      border: 1.5px solid #D4DCE6; border-radius: 5px;
-      font-family: 'Inter', sans-serif; font-size: 0.93rem; color: var(--text);
-      background: #FAFBFC;
-      transition: border-color 0.2s, box-shadow 0.2s;
-      outline: none;
-    }
-    .form-group input:focus,
-    .form-group select:focus,
-    .form-group textarea:focus {
-      border-color: var(--accent-dk); box-shadow: 0 0 0 3px rgba(15,118,110,0.15);
-      background: #fff;
-    }
-    .form-group textarea { resize: vertical; min-height: 110px; }
-    .form-group select { appearance: none; cursor: pointer; }
-    .form-submit {
-      width: 100%; padding: 14px;
-      background: var(--navy); color: var(--accent);
-      border: none; border-radius: 5px; cursor: pointer;
-      font-family: 'Inter', sans-serif;
-      font-size: 0.95rem; font-weight: 600;
-      letter-spacing: 0.04em; text-transform: uppercase;
-      transition: background 0.2s, transform 0.2s;
-      margin-top: 6px;
-    }
-    .form-submit:hover { background: var(--navy2); transform: translateY(-1px); }
-    .form-submit:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
-
-    .form-status {
-      margin-top: 14px; padding: 12px 16px;
-      border-radius: 5px; font-size: 0.9rem;
-      display: none;
-    }
-    .form-status.success {
-      background: #E8F5E9; color: #2E7D32;
-      border: 1px solid #A5D6A7; display: block;
-    }
-    .form-status.error {
-      background: #FFEBEE; color: #C62828;
-      border: 1px solid #EF9A9A; display: block;
-    }
-    .s3-note {
-      font-size: 0.78rem; color: var(--gray);
-      margin-top: 12px; line-height: 1.5;
-      padding: 10px 14px; background: #F5F8FB;
-      border-radius: 4px; border-left: 3px solid var(--accent);
-    }
-
-    /* ── FOOTER ── */
-    footer {
-      background: var(--navy);
-      padding: 60px 5vw 32px;
-      border-top: 1px solid rgba(45,212,191,0.15);
-    }
-    .footer-top {
-      display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr;
-      gap: 48px; margin-bottom: 48px;
-    }
-    @media (max-width: 900px) { .footer-top { grid-template-columns: 1fr 1fr; } }
-    @media (max-width: 600px) { .footer-top { grid-template-columns: 1fr; } }
-    .footer-brand p {
-      font-size: 0.88rem; line-height: 1.75;
-      color: rgba(247,249,251,0.45); margin-top: 16px; max-width: 260px;
-    }
-    .footer-col h5 {
-      font-size: 0.75rem; text-transform: uppercase;
-      letter-spacing: 0.16em; color: var(--accent);
-      font-weight: 600; margin-bottom: 18px;
-    }
-    .footer-col ul { list-style: none; }
-    .footer-col ul li { margin-bottom: 10px; }
-    .footer-col ul a {
-      color: rgba(247,249,251,0.45);
-      text-decoration: none; font-size: 0.87rem;
-      transition: color 0.2s;
-    }
-    .footer-col ul a:hover { color: var(--white); }
-    .footer-bottom {
-      border-top: 1px solid rgba(255,255,255,0.08);
-      padding-top: 28px;
-      display: flex; justify-content: space-between; align-items: center;
-      flex-wrap: wrap; gap: 12px;
-    }
-    .footer-bottom p { font-size: 0.82rem; color: rgba(247,249,251,0.3); }
-    .footer-bottom span { color: var(--accent); }
-
-    /* ── RESPONSIVE NAV ── */
-    @media (max-width: 768px) {
-      .nav-links { display: none; }
-      .hero-stats { gap: 20px; }
-      .stat { flex: 0 0 45%; margin-right: 0; }
-    }
+    /* ── WhatsApp float ── */
+    .wa { position: fixed; right: 20px; bottom: 20px; z-index: 120; width: 58px; height: 58px; border-radius: 50%; background: #25D366; display: grid; place-items: center; box-shadow: 0 8px 24px rgba(0,0,0,0.22); transition: transform .2s; }
+    .wa:hover { transform: scale(1.06); }
+    .wa svg { width: 30px; height: 30px; }
   </style>
 </head>
 <body>
 
   <!-- NAV -->
-  <nav>
-    <a class="nav-logo" href="#">
-      <svg class="nav-logo-icon" aria-hidden="true" viewBox="0 0 56 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M14 40a11 11 0 0 1 1-21.9A15 15 0 0 1 44 22a9 9 0 0 1-1 18z" stroke="#2DD4BF" stroke-width="3.5" stroke-linejoin="round"/>
-      </svg>
-      <span class="nav-logo-text">TrueCloud<span>Arabia</span></span>
-    </a>
-    <ul class="nav-links">
-      <li><a href="#services">Services</a></li>
-      <li><a href="#why">Why Us</a></li>
-      <li><a href="#platforms">Platforms</a></li>
-      <li><a href="#contact" class="nav-cta">Contact Us</a></li>
-    </ul>
+  <nav aria-label="Main">
+    <div class="wrap">
+      <a class="logo" href="#" aria-label="TrueCloud Arabia home">
+        <svg aria-hidden="true" viewBox="0 0 56 48" fill="none"><path d="M14 40a11 11 0 0 1 1-21.9A15 15 0 0 1 44 22a9 9 0 0 1-1 18z" stroke="#2DD4BF" stroke-width="3.5" stroke-linejoin="round"/></svg>
+        <div>TrueCloud<span>Arabia</span></div>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#gcc">Where we work</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#oracle">Oracle</a></li>
+        <li><a href="#lawyerms">LawyerMS</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact" class="btn btn-primary">Free consultation</a></li>
+      </ul>
+      <details class="nav-mobile">
+        <summary aria-label="Open menu"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary>
+        <ul>
+          <li><a href="#gcc">Where we work</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#oracle">Oracle</a></li>
+          <li><a href="#lawyerms">LawyerMS</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact">Free consultation</a></li>
+        </ul>
+      </details>
+    </div>
   </nav>
 
   <!-- HERO -->
-  <section id="hero">
-    <div id="hero-pattern"></div>
-    <div style="width:100%; position:relative; z-index:2;">
-      <div class="hero-content">
-        <div class="hero-eyebrow">Trusted Cloud Partner · Kingdom of Saudi Arabia & GCC</div>
-        <h1 class="hero-headline">
-          Elevating Enterprises<br>Through <em>Cloud Transformation</em>
-        </h1>
-        <p class="hero-sub">
-          TrueCloudArabia delivers end-to-end cloud migration, application modernization, and managed staffing solutions — purpose-built for organizations across the Arabian Peninsula.
-        </p>
+  <header id="hero">
+    <div class="wrap">
+      <div class="hero-inner">
+        <div class="eyebrow"><i></i>Bahrain-based · Serving the GCC</div>
+        <h1>Move to the cloud <em>without the risk.</em></h1>
+        <p class="hero-sub">Cloud migration, Oracle and database upgrades, and DevOps for companies in Bahrain, Saudi Arabia and across the GCC. Led by a former AWS engineer, so your workloads land in the right AWS region from day one.</p>
         <div class="hero-actions">
-          <a href="#contact" class="btn-primary">Start Your Journey</a>
-          <a href="#services" class="btn-ghost">Explore Services</a>
+          <a href="#contact" class="btn btn-primary">Book a free consultation</a>
+          <a href="https://wa.me/97333786004?text=Hello%20TrueCloud%20Arabia%2C%20I%27d%20like%20to%20discuss%20a%20cloud%20project." class="btn btn-ghost" target="_blank" rel="noopener">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20.5l1.6-5.4A8.5 8.5 0 1 1 21 11.5z"/></svg>
+            WhatsApp us
+          </a>
         </div>
+        <p class="hero-ar ar" lang="ar">شريكك الموثوق للانتقال إلى الحوسبة السحابية في البحرين والسعودية ودول الخليج</p>
       </div>
-      <div class="hero-stats">
-        <div class="stat">
-          <div class="stat-num">200+</div>
-          <div class="stat-label">Migrations Delivered</div>
-        </div>
-        <div class="stat">
-          <div class="stat-num">98%</div>
-          <div class="stat-label">Client Satisfaction</div>
-        </div>
-        <div class="stat">
-          <div class="stat-num">50+</div>
-          <div class="stat-label">Certified Engineers</div>
-        </div>
-        <div class="stat">
-          <div class="stat-num">6</div>
-          <div class="stat-label">GCC Countries Served</div>
+      <div class="proof">
+        <div><strong>Former AWS engineer</strong><span>Cloud support &amp; solutions architecture experience</span></div>
+        <div><strong>13+ years Oracle</strong><span>E-Business Suite &amp; database administration</span></div>
+        <div><strong>3 GCC AWS regions</strong><span>Bahrain · UAE · Saudi Arabia</span></div>
+        <div><strong>Bahrain W.L.L.</strong><span>Local company, GCC-wide delivery</span></div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+  <!-- WHERE WE WORK -->
+  <section id="gcc">
+    <div class="wrap">
+      <div class="head">
+        <p class="tag">Where we work</p>
+        <h2>One team for the whole Gulf</h2>
+        <p class="intro">Every GCC country has its own rules on where data lives. We plan your architecture around them, using the AWS regions inside the region.</p>
+      </div>
+      <div class="countries">
+        <article class="country hq">
+          <div class="flagline"><h3>Bahrain</h3><span class="pill">Headquarters</span></div>
+          <p>On-site support from our Riffa office, with workloads in the AWS Middle East (Bahrain) Region.</p>
+          <ul>
+            <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Bahrain PDPL-aware designs</li>
+            <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Banks, fintechs &amp; law firms</li>
+            <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Same-day on-site visits</li>
+          </ul>
+        </article>
+        <article class="country">
+          <div class="flagline"><h3>Saudi Arabia</h3><span class="pill">New AWS region</span></div>
+          <p>AWS's first in-Kingdom region opens in December 2026. We help you move workloads home and keep personal data in Saudi Arabia.</p>
+          <ul>
+            <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Saudi PDPL data residency</li>
+            <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>NCA ECC &amp; CCC-aligned builds</li>
+            <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Eastern Province, 1 hour away</li>
+          </ul>
+        </article>
+        <article class="country">
+          <div class="flagline"><h3>UAE</h3><span class="pill">AWS region</span></div>
+          <p>Migrations and modernization in the AWS Middle East (UAE) Region, with remote delivery and on-site visits.</p>
+          <ul>
+            <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Multi-region disaster recovery</li>
+            <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>DevOps &amp; CI/CD pipelines</li>
+            <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Cost optimization</li>
+          </ul>
+        </article>
+        <article class="country">
+          <div class="flagline"><h3>Kuwait, Qatar &amp; Oman</h3></div>
+          <p>Remote-first projects and IT contracting, with on-site visits for key milestones.</p>
+          <ul>
+            <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Oracle EBS &amp; database upgrades</li>
+            <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Contract cloud &amp; DBA experts</li>
+            <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Fixed-scope engagements</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES / OFFERS -->
+  <section id="services" class="dark">
+    <div class="wrap">
+      <div class="head">
+        <p class="tag">Services</p>
+        <h2>Clear offers. Fixed scope. No surprises.</h2>
+        <p class="intro">Start small with a free consultation, then pick the engagement that fits. Every project comes with a written scope and price before work starts.</p>
+      </div>
+      <div class="offers">
+        <article class="offer featured">
+          <span class="badge">Start here</span>
+          <div class="icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#2DD4BF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div>
+          <h3>Cloud Readiness Assessment</h3>
+          <p>We review your servers, applications and databases, then hand you a migration plan with target architecture, timeline and monthly AWS cost estimate.</p>
+          <span class="who">For: companies still on-premises or in a local data center</span>
+        </article>
+        <article class="offer">
+          <div class="icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#2DD4BF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19a4.5 4.5 0 1 0-1.4-8.8A6 6 0 0 0 4.5 12a3.5 3.5 0 0 0 1 7z"/><path d="M12 12v6m0-6-2.5 2.5M12 12l2.5 2.5"/></svg></div>
+          <h3>Cloud Migration</h3>
+          <p>Rehost, replatform or refactor servers and applications to AWS in Bahrain, the UAE or Saudi Arabia, with planned cutovers and minimal downtime.</p>
+          <span class="who">For: data center exits &amp; hardware refreshes</span>
+        </article>
+        <article class="offer">
+          <div class="icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#2DD4BF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg></div>
+          <h3>Oracle EBS &amp; Database Upgrades</h3>
+          <p>Oracle E-Business Suite and database upgrades, patching and moves to AWS, done by a DBA with 13+ years on EBS.</p>
+          <span class="who">For: finance &amp; ERP teams on older releases</span>
+        </article>
+        <article class="offer">
+          <div class="icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#2DD4BF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M17.5 14v7M14 17.5h7"/></svg></div>
+          <h3>Application Modernization</h3>
+          <p>Turn legacy apps into containerized, cloud-native services with automated deployments, monitoring and backups.</p>
+          <span class="who">For: apps that are hard to scale or update</span>
+        </article>
+        <article class="offer">
+          <div class="icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#2DD4BF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg></div>
+          <h3>Custom Applications &amp; DevOps</h3>
+          <p>Web applications built for your process, plus CI/CD pipelines and infrastructure as code with Terraform.</p>
+          <span class="who">For: teams with manual processes or deployments</span>
+        </article>
+        <article class="offer">
+          <div class="icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#2DD4BF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-3.9 3.1-7 7-7"/><circle cx="18" cy="15" r="3"/><path d="M14.5 21c0-1.9 1.6-3.5 3.5-3.5s3.5 1.6 3.5 3.5"/></svg></div>
+          <h3>IT Contracting</h3>
+          <p>Cloud engineers, DevOps engineers and Oracle DBAs on contract, for a project or to cover a gap in your team.</p>
+          <span class="who">For: urgent projects &amp; team augmentation</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ORACLE SPECIALTY -->
+  <section id="oracle">
+    <div class="wrap split">
+      <div>
+        <p class="tag">Our specialty</p>
+        <h2>Oracle E-Business Suite on AWS, done by people who know EBS</h2>
+        <p class="intro">Most cloud partners treat Oracle as just another server. Your ERP runs payroll, finance and supply chain, so the people moving it should know it inside out.</p>
+        <ul class="checks">
+          <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg>EBS R12.2 upgrades, online patching (ADOP) and cloning</li>
+          <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg>Oracle Database upgrades and moves to Amazon EC2 or RDS</li>
+          <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg>Licence-aware sizing to avoid paying for cores you don't need</li>
+          <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg>Backup, disaster recovery and performance tuning after go-live</li>
+        </ul>
+        <p style="margin-top:30px"><a href="#contact" class="btn btn-primary" style="color:var(--navy)">Talk to an Oracle specialist</a></p>
+      </div>
+      <div class="panel" aria-label="Example migration path">
+        <h3>A typical move</h3>
+        <div class="stack">
+          <div><span>Oracle EBS 12.1 on old hardware</span><span>Today</span></div>
+          <div class="arrow" style="background:none;border:0;padding:0;justify-content:center" aria-hidden="true">↓</div>
+          <div><span>Upgrade to R12.2 + Database 19c</span><span>Plan &amp; test</span></div>
+          <div class="arrow" style="background:none;border:0;padding:0;justify-content:center" aria-hidden="true">↓</div>
+          <div><span>Amazon EC2 in your GCC region</span><span>Cutover weekend</span></div>
+          <div class="arrow" style="background:none;border:0;padding:0;justify-content:center" aria-hidden="true">↓</div>
+          <div><span>Monitored, backed up, DR-ready</span><span>Run &amp; optimize</span></div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- PLATFORMS -->
-  <div id="platforms">
-    <p class="platform-label">Certified Partnership Across Leading Cloud Platforms</p>
-    <div class="platform-logos">
-      <span class="platform-logo">Amazon Web Services</span>
-      <span class="platform-logo">Microsoft Azure</span>
-      <span class="platform-logo">Google Cloud</span>
-      <span class="platform-logo">Oracle Cloud</span>
-      <span class="platform-logo">IBM Cloud</span>
-    </div>
-  </div>
-
-  <!-- SERVICES -->
-  <section id="services">
-    <div class="services-header">
-      <p class="section-tag">What We Do</p>
-      <h2 class="section-title">Comprehensive Cloud &amp;<br>Technology Services</h2>
-      <p class="section-intro">From strategy through execution, TrueCloudArabia is your single partner for every stage of cloud adoption and growth.</p>
-    </div>
-
-    <div class="services-grid">
-
-      <!-- Cloud Migration -->
-      <div class="service-card">
-        <div class="service-icon">
-          <svg aria-hidden="true" viewBox="0 0 26 26" fill="none" stroke="#0F766E" stroke-width="1.8" stroke-linecap="round">
-            <path d="M20 17a5 5 0 0 0-1-9.9A8 8 0 1 0 6 17"/>
-            <polyline points="13 12 13 20 10 17"/>
-            <polyline points="13 20 16 17"/>
-          </svg>
-        </div>
-        <h3>Cloud Migration</h3>
-        <p>Seamlessly migrate your on-premises workloads, servers, and data to AWS, Azure, or GCP. Our proven lift-and-shift, re-platform, and re-architect frameworks minimize downtime and risk throughout your transition.</p>
-        <a href="#contact" class="service-link">Learn more →</a>
+  <!-- INDUSTRIES -->
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="head" style="margin-bottom:28px">
+        <p class="tag">Industries</p>
+        <h2>Built for regulated Gulf businesses</h2>
       </div>
-
-      <!-- Application Migration -->
-      <div class="service-card">
-        <div class="service-icon">
-          <svg aria-hidden="true" viewBox="0 0 26 26" fill="none" stroke="#0F766E" stroke-width="1.8" stroke-linecap="round">
-            <rect x="3" y="3" width="9" height="9" rx="1"/>
-            <rect x="14" y="3" width="9" height="9" rx="1"/>
-            <rect x="3" y="14" width="9" height="9" rx="1"/>
-            <path d="M17 17 h3 M19 15 v5"/>
-          </svg>
-        </div>
-        <h3>Application Migration</h3>
-        <p>Modernize legacy applications into cloud-native microservices. We refactor monolithic systems, containerize workloads with Kubernetes and Docker, and enable CI/CD pipelines for continuous delivery.</p>
-        <a href="#contact" class="service-link">Learn more →</a>
+      <div class="chips">
+        <span class="chip"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V10M19 21V10M9 21v-7M15 21v-7M12 3 3 8h18z"/></svg>Banking &amp; fintech</span>
+        <span class="chip"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V8l8-5 8 5v13"/><path d="M9 21v-6h6v6"/></svg>Government &amp; semi-government</span>
+        <span class="chip"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M5 7h14M7 7l-3 7a3 3 0 0 0 6 0zM17 7l-3 7a3 3 0 0 0 6 0z"/></svg>Law firms</span>
+        <span class="chip"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-8-4.5-8-11a5 5 0 0 1 8-4 5 5 0 0 1 8 4c0 6.5-8 11-8 11z"/></svg>Healthcare</span>
+        <span class="chip"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h18l-2 11H5z"/><path d="M8 9V6a4 4 0 0 1 8 0v3"/></svg>Retail &amp; trading</span>
+        <span class="chip"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20h20M4 20V10l5 3V10l5 3V6l6 4v10"/></svg>Manufacturing &amp; oil and gas</span>
       </div>
-
-      <!-- DB Migration -->
-      <div class="service-card">
-        <div class="service-icon">
-          <svg aria-hidden="true" viewBox="0 0 26 26" fill="none" stroke="#0F766E" stroke-width="1.8" stroke-linecap="round">
-            <ellipse cx="13" cy="7" rx="9" ry="3.5"/>
-            <path d="M4 7v6c0 1.93 4.03 3.5 9 3.5s9-1.57 9-3.5V7"/>
-            <path d="M4 13v6c0 1.93 4.03 3.5 9 3.5s9-1.57 9-3.5v-6"/>
-          </svg>
-        </div>
-        <h3>Database Migration</h3>
-        <p>Migrate Oracle, SQL Server, MySQL, or PostgreSQL databases to cloud-managed services with zero data loss. We specialize in heterogeneous migrations, schema conversion, and post-migration optimization.</p>
-        <a href="#contact" class="service-link">Learn more →</a>
-      </div>
-
-      <!-- Cloud Architecture -->
-      <div class="service-card">
-        <div class="service-icon">
-          <svg aria-hidden="true" viewBox="0 0 26 26" fill="none" stroke="#0F766E" stroke-width="1.8" stroke-linecap="round">
-            <polygon points="13 2 3 8 3 20 13 26 23 20 23 8"/>
-            <polyline points="3 8 13 14 23 8"/>
-            <line x1="13" y1="14" x2="13" y2="26"/>
-          </svg>
-        </div>
-        <h3>Cloud Architecture</h3>
-        <p>Design Well-Architected cloud environments built for security, performance, reliability, and cost efficiency. We deliver reference architectures, HA/DR strategies, and governance frameworks tailored to GCC compliance requirements.</p>
-        <a href="#contact" class="service-link">Learn more →</a>
-      </div>
-
-      <!-- Staffing & Contracting -->
-      <div class="service-card">
-        <div class="service-icon">
-          <svg aria-hidden="true" viewBox="0 0 26 26" fill="none" stroke="#0F766E" stroke-width="1.8" stroke-linecap="round">
-            <circle cx="10" cy="8" r="4"/>
-            <path d="M2 22c0-4 3.6-7 8-7"/>
-            <circle cx="20" cy="15" r="3"/>
-            <path d="M17 22c0-2.2 1.3-4 3-4s3 1.8 3 4"/>
-          </svg>
-        </div>
-        <h3>IT Staffing &amp; Contracting</h3>
-        <p>Augment your team with certified cloud architects, DevOps engineers, data engineers, and security specialists. We provide contract, permanent, and project-based placements across KSA, UAE, Bahrain, and Kuwait.</p>
-        <a href="#contact" class="service-link">Learn more →</a>
-      </div>
-
-      <!-- Managed Services -->
-      <div class="service-card">
-        <div class="service-icon">
-          <svg aria-hidden="true" viewBox="0 0 26 26" fill="none" stroke="#0F766E" stroke-width="1.8" stroke-linecap="round">
-            <circle cx="13" cy="13" r="3"/>
-            <path d="M13 2v3M13 21v3M2 13h3M21 13h3M5.6 5.6l2.1 2.1M18.3 18.3l2.1 2.1M5.6 20.4l2.1-2.1M18.3 7.7l2.1-2.1"/>
-          </svg>
-        </div>
-        <h3>Managed Cloud Services</h3>
-        <p>Offload day-to-day cloud operations with our 24×7 monitoring, incident response, patching, and cost optimization service. Focus on your business while we ensure your cloud runs at peak efficiency.</p>
-        <a href="#contact" class="service-link">Learn more →</a>
-      </div>
-
     </div>
   </section>
 
-  <!-- WHY US -->
-  <section id="why">
-    <div style="position:relative;z-index:1;">
-      <p class="section-tag" style="color:var(--accent-lt)">Why TrueCloudArabia</p>
-      <h2 class="section-title">Regional Expertise.<br>Global Standards.</h2>
-      <p class="section-intro">We combine deep GCC market knowledge with internationally certified cloud expertise to deliver outcomes others can't.</p>
+  <!-- PRODUCT -->
+  <section id="lawyerms" style="padding-top:0">
+    <div class="wrap">
+      <div class="product">
+        <div>
+          <p class="tag">Our product</p>
+          <h2>LawyerMS</h2>
+          <p class="intro">Web-based practice management software for law firms, built and hosted by TrueCloud Arabia. Designed for firms in Bahrain and the GCC, with local support from our team.</p>
+          <p style="margin-top:26px"><a href="#contact" class="btn btn-primary" style="color:var(--navy)" onclick="document.getElementById('service').value='LawyerMS demo'">Request a demo</a></p>
+        </div>
+        <div class="mock" aria-hidden="true">
+          <div class="bar" style="width:45%"></div>
+          <div class="row"><div></div><div></div><div></div></div>
+          <div class="row"><div></div><div></div><div></div></div>
+          <div class="row"><div></div><div></div><div></div></div>
+          <div class="row"><div></div><div></div><div></div></div>
+        </div>
+      </div>
     </div>
-    <div class="why-grid">
-      <div class="why-item">
-        <div class="why-num">01</div>
-        <div>
-          <h4>Saudi Vision 2030 Aligned</h4>
-          <p>Our solutions support digital transformation goals aligned with national strategic programmes, ensuring your modernization investment meets regulatory and government frameworks.</p>
-        </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section id="process" class="dark">
+    <div class="wrap">
+      <div class="head">
+        <p class="tag">How we work</p>
+        <h2>From first call to cloud in four steps</h2>
       </div>
-      <div class="why-item">
-        <div class="why-num">02</div>
-        <div>
-          <h4>Multi-Cloud Agnostic</h4>
-          <p>Certified across AWS, Azure, GCP, and Oracle Cloud, we recommend and implement the best platform for your workload — no vendor bias, only the right fit.</p>
-        </div>
+      <div class="steps">
+        <div class="step"><h3>Free consultation</h3><p>A 30-minute call to understand your systems, goals and deadlines.</p></div>
+        <div class="step"><h3>Assess &amp; propose</h3><p>We review your environment and send a written plan with fixed scope and price.</p></div>
+        <div class="step"><h3>Migrate</h3><p>We build the landing zone, move workloads in planned waves, and test with your team.</p></div>
+        <div class="step"><h3>Run &amp; optimize</h3><p>Monitoring, backups, patching and monthly cost reviews, or a clean handover to your team.</p></div>
       </div>
-      <div class="why-item">
-        <div class="why-num">03</div>
-        <div>
-          <h4>Data Residency &amp; Compliance</h4>
-          <p>Full understanding of NDMO, SAMA, CITC, and MOHAP data sovereignty requirements ensures your cloud architecture is compliant from day one.</p>
-        </div>
+    </div>
+  </section>
+
+  <!-- ABOUT / FOUNDER -->
+  <section id="about">
+    <div class="wrap founder">
+      <div class="avatar" aria-hidden="true"><span>SS</span></div>
+      <div>
+        <p class="tag">About us</p>
+        <blockquote>“I spent years inside AWS helping companies fix cloud problems. I started TrueCloud Arabia so Gulf businesses get that expertise from a local team they can meet.”</blockquote>
+        <p class="name">Salman Shabbir Shaikh</p>
+        <p class="role">Founder · Former AWS Cloud Support Engineer &amp; Solutions Architect · 13+ years Oracle Apps DBA</p>
       </div>
-      <div class="why-item">
-        <div class="why-num">04</div>
-        <div>
-          <h4>Bilingual Delivery Teams</h4>
-          <p>Arabic and English-speaking project managers, architects, and support engineers embedded with your team for seamless communication and faster decisions.</p>
-        </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" style="padding-top:0">
+    <div class="wrap">
+      <div class="head" style="margin-bottom:28px">
+        <p class="tag">FAQ</p>
+        <h2>Common questions</h2>
       </div>
-      <div class="why-item">
-        <div class="why-num">05</div>
-        <div>
-          <h4>Fixed-Outcome Engagements</h4>
-          <p>Clear scope, milestone-based delivery, and transparent pricing. No surprise invoices — we commit to outcomes and stand behind our work with post-go-live support.</p>
-        </div>
-      </div>
-      <div class="why-item">
-        <div class="why-num">06</div>
-        <div>
-          <h4>Rapid Talent Deployment</h4>
-          <p>A bench of pre-screened, certified cloud professionals ready to deploy within 48–72 hours for urgent project needs and critical team augmentation across the GCC.</p>
-        </div>
+      <div class="faq">
+        <details><summary>Do you work with companies outside Bahrain?</summary><p>Yes. We're based in Bahrain and work with clients across Saudi Arabia, the UAE, Kuwait, Qatar and Oman, remotely and on-site for key milestones.</p></details>
+        <details><summary>Can our data stay inside Saudi Arabia?</summary><p>Yes. With AWS's in-Kingdom region we can design your environment so personal and sensitive data is stored in Saudi Arabia, in line with PDPL data residency requirements.</p></details>
+        <details><summary>We run Oracle E-Business Suite. Can it move to the cloud?</summary><p>Yes. EBS runs well on AWS when it's sized and set up correctly. We often combine the move with an R12.2 or database upgrade so you only go through one project.</p></details>
+        <details><summary>What does the free consultation include?</summary><p>A 30-minute call with our founder to understand your setup and goals. You'll leave with honest advice on next steps, whether or not you hire us.</p></details>
+        <details><summary>Do you only work with AWS?</summary><p>AWS is our core platform. For Oracle workloads we also advise on Oracle Cloud options where they make more sense for your licences.</p></details>
       </div>
     </div>
   </section>
 
   <!-- CONTACT -->
-  <section id="contact">
-    <div class="contact-wrap">
-      <div class="contact-info">
-        <p class="section-tag">Get In Touch</p>
-        <h2>Let's Build Your<br>Cloud Future</h2>
-        <p>Tell us about your project or challenge. Our team will respond within one business day with a tailored assessment and roadmap recommendation.</p>
-
-        <div class="contact-detail">
-          <div class="contact-detail-icon">
-            <svg aria-hidden="true" viewBox="0 0 18 18" fill="none" stroke="#0F766E" stroke-width="1.6" stroke-linecap="round">
-              <path d="M9 1C6.24 1 4 3.24 4 6c0 4.25 5 11 5 11s5-6.75 5-11c0-2.76-2.24-5-5-5z"/>
-              <circle cx="9" cy="6" r="1.8"/>
-            </svg>
+  <section id="contact" style="background:#fff;border-top:1px solid var(--line)">
+    <div class="wrap contact">
+      <div>
+        <p class="tag">Get in touch</p>
+        <h2>Tell us about your project</h2>
+        <p class="intro">We reply within one business day. Prefer to talk now? Message us on WhatsApp.</p>
+        <div class="cdetails">
+          <div class="cd">
+            <div class="ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20.5l1.6-5.4A8.5 8.5 0 1 1 21 11.5z"/></svg></div>
+            <div><h4>WhatsApp &amp; phone</h4><a href="https://wa.me/97333786004" target="_blank" rel="noopener">+973 3378 6004</a></div>
           </div>
-          <div>
-            <h5>Office</h5>
-            <p>No 11, Bldg 484, Rd 4114<br>Riffa / Al Buhair 941, Kingdom of Bahrain</p>
+          <div class="cd">
+            <div class="ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></div>
+            <div><h4>Email</h4><a href="mailto:info@truecloudarabia.com">info@truecloudarabia.com</a></div>
           </div>
-        </div>
-
-        <div class="contact-detail">
-          <div class="contact-detail-icon">
-            <svg aria-hidden="true" viewBox="0 0 18 18" fill="none" stroke="#0F766E" stroke-width="1.6" stroke-linecap="round">
-              <path d="M3 3h12v10a2 2 0 01-2 2H5a2 2 0 01-2-2V3z"/>
-              <path d="M3 3l6 7 6-7"/>
-            </svg>
-          </div>
-          <div>
-            <h5>Email</h5>
-            <p><a href="mailto:info@truecloudarabia.com" style="color:inherit;text-decoration:none">info@truecloudarabia.com</a></p>
-          </div>
-        </div>
-
-        <div class="contact-detail">
-          <div class="contact-detail-icon">
-            <svg aria-hidden="true" viewBox="0 0 18 18" fill="none" stroke="#0F766E" stroke-width="1.6" stroke-linecap="round">
-              <path d="M3 3.5A1.5 1.5 0 014.5 2h.879a1.5 1.5 0 011.415 1.004l.73 2.19a1.5 1.5 0 01-.343 1.557L6 7.9c1.156 2.1 2.9 3.844 5 5l1.15-1.18a1.5 1.5 0 011.557-.343l2.19.73A1.5 1.5 0 0117 13.62V14.5A1.5 1.5 0 0115.5 16C8.044 16 2 9.956 2 2.5A1.5 1.5 0 013 1h.5"/>
-            </svg>
-          </div>
-          <div>
-            <h5>Phone</h5>
-            <p><a href="tel:+97333786004" style="color:inherit;text-decoration:none">+973 3378 6004</a></p>
+          <div class="cd">
+            <div class="ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></div>
+            <div><h4>Office</h4><p>No 11, Bldg 484, Rd 4114<br>Riffa / Al Buhair 941, Kingdom of Bahrain</p></div>
           </div>
         </div>
       </div>
 
-      <!-- FORM -->
-      <div class="contact-form">
-        <h3>Send Us a Message</h3>
-        <div class="form-row">
-          <div class="form-group">
-            <label>First Name</label>
-            <input type="text" id="fname" placeholder="Ahmed" required />
-          </div>
-          <div class="form-group">
-            <label>Last Name</label>
-            <input type="text" id="lname" placeholder="Al-Rashidi" required />
+      <div class="form">
+        <h3>Book a free consultation</h3>
+        <p>Takes one minute. Fields marked * are required.</p>
+        <div class="row2">
+          <div class="fg"><label for="fname">First name *</label><input type="text" id="fname" autocomplete="given-name" required /></div>
+          <div class="fg"><label for="lname">Last name *</label><input type="text" id="lname" autocomplete="family-name" required /></div>
+        </div>
+        <div class="row2">
+          <div class="fg"><label for="email">Work email *</label><input type="email" id="email" autocomplete="email" required /></div>
+          <div class="fg"><label for="phone">Phone / WhatsApp</label><input type="tel" id="phone" autocomplete="tel" placeholder="+973 3XXX XXXX" /></div>
+        </div>
+        <div class="row2">
+          <div class="fg"><label for="company">Company</label><input type="text" id="company" autocomplete="organization" /></div>
+          <div class="fg"><label for="country">Country</label>
+            <select id="country">
+              <option value="">Select…</option>
+              <option>Bahrain</option><option>Saudi Arabia</option><option>United Arab Emirates</option>
+              <option>Kuwait</option><option>Qatar</option><option>Oman</option><option>Other</option>
+            </select>
           </div>
         </div>
-        <div class="form-row">
-          <div class="form-group">
-            <label>Email</label>
-            <input type="email" id="email" placeholder="ahmed@company.com" required />
-          </div>
-          <div class="form-group">
-            <label>Phone</label>
-            <input type="tel" id="phone" placeholder="+973 3XXX XXXX" />
-          </div>
-        </div>
-        <div class="form-group">
-          <label>Company</label>
-          <input type="text" id="company" placeholder="Your Organization" />
-        </div>
-        <div class="form-group">
-          <label>Service of Interest</label>
+        <div class="fg"><label for="service">I'm interested in</label>
           <select id="service">
-            <option value="">— Select a service —</option>
+            <option value="">Select…</option>
+            <option>Cloud Readiness Assessment</option>
             <option>Cloud Migration</option>
-            <option>Application Migration</option>
-            <option>Database Migration</option>
-            <option>Cloud Architecture &amp; Design</option>
-            <option>IT Staffing &amp; Contracting</option>
-            <option>Managed Cloud Services</option>
-            <option>General Inquiry</option>
+            <option>Oracle EBS / Database Upgrade</option>
+            <option>Application Modernization</option>
+            <option>Custom Application / DevOps</option>
+            <option>IT Contracting</option>
+            <option>LawyerMS demo</option>
+            <option>Something else</option>
           </select>
         </div>
-        <div class="form-group">
-          <label>Message</label>
-          <textarea id="message" placeholder="Describe your project or challenge..."></textarea>
-        </div>
+        <div class="fg"><label for="message">Message *</label><textarea id="message" placeholder="What are you running today, and what would you like to change?"></textarea></div>
         <input type="text" id="website" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px" />
-        <button class="form-submit" id="submit-btn" onclick="submitForm()">Send Message</button>
-        <div class="form-status" id="form-status"></div>
+        <button class="form-submit" id="submit-btn" onclick="submitForm()">Send message</button>
+        <div class="form-status" id="form-status" role="status"></div>
+        <p class="privacy">We only use your details to reply to your enquiry.</p>
       </div>
     </div>
   </section>
 
+  </main>
+
   <!-- FOOTER -->
   <footer>
-    <div class="footer-top">
-      <div class="footer-brand">
-        <span style="display:inline-flex;align-items:center;gap:10px;font-family:'Space Grotesk',sans-serif;font-size:1.3rem;font-weight:700;color:var(--white)"><svg aria-hidden="true" viewBox="0 0 56 48" width="36" height="31" fill="none"><path d="M14 40a11 11 0 0 1 1-21.9A15 15 0 0 1 44 22a9 9 0 0 1-1 18z" stroke="#2DD4BF" stroke-width="3.5" stroke-linejoin="round"/></svg><span>TrueCloud<span style="color:var(--accent)">Arabia</span></span></span>
-        <p>Your trusted cloud transformation partner in the Kingdom of Saudi Arabia and across the GCC. Delivering cloud excellence aligned with Vision 2030.</p>
+    <div class="wrap">
+      <div class="ftop">
+        <div class="fbrand">
+          <a class="logo" href="#" aria-label="TrueCloud Arabia home">
+            <svg aria-hidden="true" viewBox="0 0 56 48" fill="none"><path d="M14 40a11 11 0 0 1 1-21.9A15 15 0 0 1 44 22a9 9 0 0 1-1 18z" stroke="#2DD4BF" stroke-width="3.5" stroke-linejoin="round"/></svg>
+            <div>TrueCloud<span>Arabia</span></div>
+          </a>
+          <p class="ar" lang="ar">تروكلاود العربية ذ.م.م</p>
+          <p>Cloud migration, Oracle and DevOps services for Bahrain, Saudi Arabia and the GCC.</p>
+        </div>
+        <div>
+          <h5>Services</h5>
+          <ul>
+            <li><a href="#services">Cloud Readiness Assessment</a></li>
+            <li><a href="#services">Cloud Migration</a></li>
+            <li><a href="#oracle">Oracle EBS &amp; Database</a></li>
+            <li><a href="#services">DevOps &amp; Custom Apps</a></li>
+            <li><a href="#services">IT Contracting</a></li>
+          </ul>
+        </div>
+        <div>
+          <h5>Where we work</h5>
+          <ul>
+            <li><a href="#gcc">Bahrain</a></li>
+            <li><a href="#gcc">Saudi Arabia</a></li>
+            <li><a href="#gcc">United Arab Emirates</a></li>
+            <li><a href="#gcc">Kuwait, Qatar &amp; Oman</a></li>
+          </ul>
+        </div>
+        <div>
+          <h5>Contact</h5>
+          <ul>
+            <li><a href="https://wa.me/97333786004" target="_blank" rel="noopener">WhatsApp +973 3378 6004</a></li>
+            <li><a href="mailto:info@truecloudarabia.com">info@truecloudarabia.com</a></li>
+            <li>Riffa, Kingdom of Bahrain</li>
+          </ul>
+        </div>
       </div>
-      <div class="footer-col">
-        <h5>Services</h5>
-        <ul>
-          <li><a href="#services">Cloud Migration</a></li>
-          <li><a href="#services">Application Migration</a></li>
-          <li><a href="#services">Database Migration</a></li>
-          <li><a href="#services">Cloud Architecture</a></li>
-          <li><a href="#services">IT Staffing</a></li>
-        </ul>
+      <div class="fbottom">
+        <p>© <span id="yr">2026</span> TrueCloud Arabia W.L.L. All rights reserved.</p>
+        <p>CR No. [YOUR CR NUMBER]</p>
       </div>
-      <div class="footer-col">
-        <h5>Company</h5>
-        <ul>
-          <li><a href="#">About Us</a></li>
-          <li><a href="#">Case Studies</a></li>
-          <li><a href="#">Certifications</a></li>
-          <li><a href="#">Careers</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h5>Regions</h5>
-        <ul>
-          <li><a href="#">Saudi Arabia</a></li>
-          <li><a href="#">United Arab Emirates</a></li>
-          <li><a href="#">Bahrain</a></li>
-          <li><a href="#">Kuwait</a></li>
-          <li><a href="#">Qatar</a></li>
-        </ul>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <p>© 2025 TrueCloudArabia. All rights reserved.</p>
-      <p>Built with <span>♥</span> for the Cloud</p>
     </div>
   </footer>
 
+  <a class="wa" href="https://wa.me/97333786004?text=Hello%20TrueCloud%20Arabia" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp">
+    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20.5l1.6-5.4A8.5 8.5 0 1 1 21 11.5z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 .8a3.5 3.5 0 0 1-1.8-1.8l.8-1-1-2z"/></svg>
+  </a>
+
   <script>
+    document.getElementById("yr").textContent = new Date().getFullYear();
+
+    // Close the mobile menu after choosing a link
+    document.querySelectorAll(".nav-mobile a").forEach(a =>
+      a.addEventListener("click", () => document.querySelector(".nav-mobile").removeAttribute("open")));
+
     // ── Contact form → API Gateway → Lambda → Amazon SES (ap-south-1) ────────
-    // Set this to the ContactApiUrl output of the CloudFormation stack.
     const CONTACT_API_URL = "https://u69qiyvlj6.execute-api.ap-south-1.amazonaws.com/contact";
 
     async function submitForm() {
       const btn = document.getElementById("submit-btn");
       const statusEl = document.getElementById("form-status");
+      const v = id => document.getElementById(id).value.trim();
 
-      const fname   = document.getElementById("fname").value.trim();
-      const lname   = document.getElementById("lname").value.trim();
-      const email   = document.getElementById("email").value.trim();
-      const phone   = document.getElementById("phone").value.trim();
-      const company = document.getElementById("company").value.trim();
-      const service = document.getElementById("service").value;
-      const message = document.getElementById("message").value.trim();
-
+      const fname = v("fname"), lname = v("lname"), email = v("email"), message = v("message");
       if (!fname || !lname || !email || !message) {
         statusEl.className = "form-status error";
-        statusEl.textContent = "Please fill in all required fields (name, email, message).";
+        statusEl.textContent = "Please fill in your name, email and message.";
         return;
       }
 
@@ -817,9 +668,10 @@
         firstName: fname,
         lastName: lname,
         email,
-        phone,
-        company,
-        service,
+        phone: v("phone"),
+        company: v("company"),
+        country: v("country"),
+        service: v("service"),
         message,
         website: document.getElementById("website").value,
         source: "truecloudarabia.com/contact"
@@ -830,8 +682,6 @@
       statusEl.className = "form-status";
 
       try {
-        // Never pretend to send: if the endpoint isn't set, show the error path
-        if (CONTACT_API_URL.includes("YOUR-API-ID")) throw new Error("Contact API URL not configured");
         const res = await fetch(CONTACT_API_URL, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
@@ -840,37 +690,19 @@
         const out = await res.json().catch(() => ({}));
         if (!res.ok || !out.success) throw new Error(out.message || `HTTP ${res.status}`);
         statusEl.className = "form-status success";
-        statusEl.textContent = "✅ Thank you! Your message has been received. We'll be in touch within one business day.";
-        clearForm();
+        statusEl.textContent = "✅ Thank you! We'll get back to you within one business day.";
+        ["fname","lname","email","phone","company","message"].forEach(id => document.getElementById(id).value = "");
+        document.getElementById("country").selectedIndex = 0;
+        document.getElementById("service").selectedIndex = 0;
       } catch (err) {
         statusEl.className = "form-status error";
-        statusEl.textContent = "⚠️ Something went wrong. Please email us directly at info@truecloudarabia.com";
+        statusEl.textContent = "⚠️ Something went wrong. Please email info@truecloudarabia.com or WhatsApp +973 3378 6004.";
         console.error(err);
       } finally {
         btn.disabled = false;
-        btn.textContent = "Send Message";
+        btn.textContent = "Send message";
       }
     }
-
-    function clearForm() {
-      ["fname","lname","email","phone","company","message"].forEach(id => {
-        document.getElementById(id).value = "";
-      });
-      document.getElementById("service").selectedIndex = 0;
-    }
-
-    // Smooth nav highlight on scroll
-    const sections = document.querySelectorAll("section[id]");
-    window.addEventListener("scroll", () => {
-      let current = "";
-      sections.forEach(sec => {
-        if (window.scrollY >= sec.offsetTop - 100) current = sec.id;
-      });
-      document.querySelectorAll(".nav-links a").forEach(a => {
-        a.style.color = a.getAttribute("href") === `#${current}`
-          ? "var(--accent)" : "";
-      });
-    });
   </script>
 </body>
 </html>
