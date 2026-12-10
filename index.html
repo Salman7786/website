@@ -679,7 +679,7 @@
           </div>
           <div>
             <h5>Email</h5>
-            <p>info@truecloudrabia.com</p>
+            <p>info@truecloudarabia.com</p>
           </div>
         </div>
 
@@ -740,11 +740,9 @@
           <label>Message</label>
           <textarea id="message" placeholder="Describe your project or challenge..."></textarea>
         </div>
+        <input type="text" id="website" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px" />
         <button class="form-submit" id="submit-btn" onclick="submitForm()">Send Message</button>
         <div class="form-status" id="form-status"></div>
-        <p class="s3-note">
-          ⚙️ <strong>Developer note:</strong> This form POSTs JSON to your S3 bucket endpoint via a pre-signed URL or API Gateway. Update the <code>S3_ENDPOINT</code> constant in the script below with your endpoint before deployment.
-        </p>
       </div>
     </div>
   </section>
@@ -793,12 +791,9 @@
   </footer>
 
   <script>
-    // ── S3 Form Submission ──────────────────────────────────────────────────
-    // IMPORTANT: Replace this with your actual S3 pre-signed POST URL or
-    // API Gateway endpoint. Two common patterns:
-    //   1) API Gateway → Lambda → S3 PutObject
-    //   2) S3 pre-signed POST (generated server-side)
-    const S3_ENDPOINT = "https://YOUR-API-GATEWAY-OR-PRESIGNED-URL-HERE";
+    // ── Contact form → API Gateway → Lambda → Amazon SES (ap-south-1) ────────
+    // Set this to the ContactApiUrl output of the CloudFormation stack.
+    const CONTACT_API_URL = "https://YOUR-API-ID.execute-api.ap-south-1.amazonaws.com/contact";
 
     async function submitForm() {
       const btn = document.getElementById("submit-btn");
@@ -827,7 +822,8 @@
         company,
         service,
         message,
-        source: "truecloudrabia.com/contact"
+        website: document.getElementById("website").value,
+        source: "truecloudarabia.com/contact"
       };
 
       btn.disabled = true;
@@ -835,27 +831,21 @@
       statusEl.className = "form-status";
 
       try {
-        // If S3_ENDPOINT is not configured, simulate success for demo purposes
-        if (S3_ENDPOINT.includes("YOUR-API-GATEWAY")) {
-          await new Promise(r => setTimeout(r, 1200)); // simulate network
-          console.log("Form payload (demo):", payload);
-          statusEl.className = "form-status success";
-          statusEl.textContent = "✅ Thank you! Your message has been received. We'll be in touch within one business day.";
-          clearForm();
-        } else {
-          const res = await fetch(S3_ENDPOINT, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(payload)
-          });
-          if (!res.ok) throw new Error(`HTTP ${res.status}`);
-          statusEl.className = "form-status success";
-          statusEl.textContent = "✅ Thank you! Your message has been received. We'll be in touch within one business day.";
-          clearForm();
-        }
+        // Never pretend to send: if the endpoint isn't set, show the error path
+        if (CONTACT_API_URL.includes("YOUR-API-ID")) throw new Error("Contact API URL not configured");
+        const res = await fetch(CONTACT_API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        const out = await res.json().catch(() => ({}));
+        if (!res.ok || !out.success) throw new Error(out.message || `HTTP ${res.status}`);
+        statusEl.className = "form-status success";
+        statusEl.textContent = "✅ Thank you! Your message has been received. We'll be in touch within one business day.";
+        clearForm();
       } catch (err) {
         statusEl.className = "form-status error";
-        statusEl.textContent = "⚠️ Something went wrong. Please email us directly at info@truecloudrabia.com";
+        statusEl.textContent = "⚠️ Something went wrong. Please email us directly at info@truecloudarabia.com";
         console.error(err);
       } finally {
         btn.disabled = false;
