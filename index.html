@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>TrueCloud Arabia | AWS Migration Experts for Saudi Arabia, Bahrain &amp; the GCC</title>
-  <meta name="description" content="AWS migration specialists founded by an ex-AWS Level 5 Cloud Migration Consultant. Get ready for the new AWS Saudi Arabia Region: migrations from on-premises and other clouds, plus Oracle EBS on AWS, for companies across the GCC." />
+  <meta name="description" content="AWS migration specialists founded by an ex-AWS Level 5 Cloud Migration Consultant. On-premises to AWS migrations using the Assess, Mobilize, Migrate &amp; Modernize approach. Get ready for the new AWS Saudi Arabia Region, plus Oracle EBS on AWS, for companies across the GCC." />
   <meta name="keywords" content="AWS migration Saudi Arabia, AWS Saudi Arabia region, AWS migration partner Riyadh, AWS consultant Bahrain, cloud migration Saudi Arabia, AWS Saudi region migration, Oracle EBS migration AWS, Oracle database upgrade GCC, DevOps Bahrain, IT contracting Bahrain" />
   <link rel="canonical" href="https://truecloudarabia.com/" />
   <meta property="og:type" content="website" />
@@ -122,12 +122,14 @@
 
 
     /* ── Saudi spotlight ── */
-    .paths { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin-bottom: 28px; }
-    @media (max-width: 900px) { .paths { grid-template-columns: 1fr; } }
-    .path { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 28px 26px; }
-    .path .pill { display: inline-block; margin-bottom: 14px; }
-    .path h3 { font-family: var(--head); font-size: 1.25rem; margin-bottom: 10px; }
-    .path p { font-size: 0.94rem; color: var(--muted); }
+    .phases { display: grid; grid-template-columns: repeat(3, 1fr); margin-bottom: 28px; border: 1px solid var(--line); border-radius: 12px; background: #fff; overflow: hidden; }
+    @media (max-width: 760px) { .phases { grid-template-columns: 1fr; } }
+    .phase { padding: 26px 26px 24px; position: relative; }
+    .phase + .phase { border-left: 1px solid var(--line); }
+    @media (max-width: 760px) { .phase + .phase { border-left: 0; border-top: 1px solid var(--line); } }
+    .phase span { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent-dk); }
+    .phase strong { display: block; font-family: var(--head); font-size: 1.35rem; margin: 6px 0 6px; }
+    .phase p { font-size: 0.93rem; color: var(--muted); }
     .readiness { background: var(--navy); color: #fff; border-radius: 16px; padding: 36px 40px; display: grid; grid-template-columns: 1fr; gap: 24px; }
     @media (max-width: 900px) { .readiness { grid-template-columns: 1fr; padding: 28px 22px; } }
     .readiness h3 { font-family: var(--head); font-size: 1.4rem; margin-bottom: 8px; }
@@ -193,12 +195,13 @@
     .mock .row div:first-child { border-left: 3px solid var(--accent-dk); }
 
     /* ── Process ── */
-    .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; counter-reset: s; }
-    @media (max-width: 900px) { .steps { grid-template-columns: 1fr 1fr; } }
-    @media (max-width: 560px) { .steps { grid-template-columns: 1fr; } }
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; counter-reset: s; }
+    @media (max-width: 900px) { .steps { grid-template-columns: 1fr; } }
+    .step ul { list-style: none; margin-top: 16px; padding-top: 14px; border-top: 1px solid rgba(45,212,191,0.18); display: grid; gap: 8px; font-size: 0.88rem; color: #fff; }
+    .step li::before { content: '✓'; color: var(--accent); margin-right: 8px; font-weight: 700; }
     .step { padding: 28px 24px; border-radius: 12px; border: 1px solid rgba(45,212,191,0.18); background: rgba(255,255,255,0.03); }
     .step::before { counter-increment: s; content: '0' counter(s); display: block; font-family: var(--head); font-size: 2rem; font-weight: 700; color: var(--accent); margin-bottom: 12px; }
-    .step h3 { font-family: var(--head); font-size: 1.12rem; margin-bottom: 8px; }
+    .step h3 { font-family: var(--head); font-size: 1.3rem; margin-bottom: 8px; }
     .step p { font-size: 0.9rem; color: rgba(247,249,251,0.7); }
 
     /* ── Founder ── */
@@ -306,7 +309,7 @@
       <div class="hero-inner">
         <div class="eyebrow"><i></i>AWS Saudi Arabia Region · Launching December 2026</div>
         <h1>Move to AWS <em>without the risk.</em></h1>
-        <p class="hero-sub">AWS migrations for companies in Saudi Arabia, Bahrain and across the GCC: from on-premises or other clouds into AWS, including the new in-Kingdom region. Led by an ex-AWS Level 5 Cloud Migration Consultant.</p>
+        <p class="hero-sub">We move on-premises data centers to AWS for companies in Saudi Arabia, Bahrain and across the GCC, using the proven three-phase approach: Assess, Mobilize, Migrate &amp; Modernize. Led by an ex-AWS Level 5 Cloud Migration Consultant.</p>
         <div class="hero-actions">
           <a href="#contact" class="btn btn-primary">Book a free AWS migration call</a>
           <a href="https://wa.me/97333786004?text=Hello%20TrueCloud%20Arabia%2C%20I%27d%20like%20to%20discuss%20a%20cloud%20project." class="btn btn-ghost" target="_blank" rel="noopener">
@@ -335,17 +338,10 @@
         <h2>Get ready for in-Kingdom AWS</h2>
         <p class="intro">AWS says its first Saudi Arabia Region, with three Availability Zones, is on track to launch in December 2026. For many Saudi organisations it removes the last reason to keep data abroad. The companies that prepare now will move first.</p>
       </div>
-      <div class="paths">
-        <article class="path">
-          <span class="pill">Path 1</span>
-          <h3>Still on-premises?</h3>
-          <p>We assess your servers, design a secure landing zone and migrate in planned waves using AWS Application Migration Service and AWS Database Migration Service.</p>
-        </article>
-        <article class="path">
-          <span class="pill">Path 2</span>
-          <h3>On another cloud?</h3>
-          <p>We compare costs side by side, map your services to their AWS equivalents and move workloads without disrupting your users.</p>
-        </article>
+      <div class="phases">
+        <div class="phase"><span>Phase 1</span><strong>Assess</strong><p>Discover your on-premises estate and build the business case.</p></div>
+        <div class="phase"><span>Phase 2</span><strong>Mobilize</strong><p>Prepare the Saudi landing zone and a wave-by-wave plan.</p></div>
+        <div class="phase"><span>Phase 3</span><strong>Migrate &amp; Modernize</strong><p>Move workloads in-Kingdom, then optimize them.</p></div>
       </div>
       <div class="readiness">
         <div>
@@ -378,14 +374,14 @@
           <span class="badge">Start here</span>
           <div class="icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#2DD4BF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div>
           <h3>AWS Migration Assessment</h3>
-          <p>We review your servers, applications and databases, then hand you a migration plan with the right AWS region, target architecture, timeline and monthly cost estimate.</p>
+          <p>The Assess phase as a standalone service: we discover your on-premises servers, applications and databases, then hand you a business case with target architecture, timeline and monthly AWS cost.</p>
           <span class="who">For: anyone planning a move to AWS, including the Saudi region</span>
         </article>
         <article class="offer">
           <div class="icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#2DD4BF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19a4.5 4.5 0 1 0-1.4-8.8A6 6 0 0 0 4.5 12a3.5 3.5 0 0 0 1 7z"/><path d="M12 12v6m0-6-2.5 2.5M12 12l2.5 2.5"/></svg></div>
           <h3>AWS Migration</h3>
-          <p>Rehost, replatform or refactor to AWS in Saudi Arabia, Bahrain or the UAE using AWS Application Migration Service and DMS, with planned cutovers and minimal downtime.</p>
-          <span class="who">For: data center exits &amp; cloud-to-cloud moves</span>
+          <p>Mobilize and migrate your on-premises workloads to AWS in Saudi Arabia, Bahrain or the UAE: landing zone, migration waves with AWS Application Migration Service and DMS, and planned cutovers.</p>
+          <span class="who">For: data center exits &amp; hardware refreshes</span>
         </article>
         <article class="offer">
           <div class="icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#2DD4BF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg></div>
@@ -537,14 +533,26 @@
   <section id="process" class="dark">
     <div class="wrap">
       <div class="head">
-        <p class="tag">How we work</p>
-        <h2>From first call to AWS in four steps</h2>
+        <p class="tag">Our approach</p>
+        <h2>Assess. Mobilize. Migrate &amp; Modernize.</h2>
+        <p class="intro">We follow the three-phase AWS migration methodology, so every project moves from your data center to AWS in a planned, low-risk way. It all starts with a free 30-minute call.</p>
       </div>
       <div class="steps">
-        <div class="step"><h3>Free migration call</h3><p>A 30-minute call to understand your systems, target AWS region and deadlines.</p></div>
-        <div class="step"><h3>Assess &amp; propose</h3><p>We review your environment and send a written plan with fixed scope and price.</p></div>
-        <div class="step"><h3>Migrate</h3><p>We build your AWS landing zone, move workloads in planned waves with AWS migration tools, and test with your team.</p></div>
-        <div class="step"><h3>Run &amp; optimize</h3><p>Monitoring, backups, patching and monthly cost reviews, or a clean handover to your team.</p></div>
+        <div class="step">
+          <h3>Assess</h3>
+          <p>We discover your on-premises servers, applications, databases and their dependencies, then build the business case: total cost of ownership, target architecture and migration readiness.</p>
+          <ul><li>Discovery &amp; dependency mapping</li><li>TCO and AWS cost estimate</li><li>Migration readiness report</li></ul>
+        </div>
+        <div class="step">
+          <h3>Mobilize</h3>
+          <p>We prepare everything needed to migrate at scale and close the gaps the assessment found.</p>
+          <ul><li>Secure multi-account landing zone</li><li>Wave plan &amp; migration strategy per app</li><li>Pilot migration to prove the process</li></ul>
+        </div>
+        <div class="step">
+          <h3>Migrate &amp; Modernize</h3>
+          <p>We move your workloads in planned waves, cut over with minimal downtime, then optimize and modernize them on AWS.</p>
+          <ul><li>Rehost, replatform or refactor</li><li>AWS MGN &amp; DMS-based cutovers</li><li>Cost optimization &amp; modernization</li></ul>
+        </div>
       </div>
     </div>
   </section>
