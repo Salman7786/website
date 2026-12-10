@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TrueCloud Arabia | Cloud Migration &amp; Oracle Experts in Bahrain, Saudi Arabia &amp; the GCC</title>
-  <meta name="description" content="Bahrain-based cloud consultancy founded by an ex-AWS Level 5 Cloud Migration Consultant. Cloud migration, Oracle EBS &amp; database upgrades, DevOps and custom applications for companies in Bahrain, Saudi Arabia, UAE, Kuwait, Qatar and Oman." />
-  <meta name="keywords" content="cloud migration Bahrain, AWS consultant Bahrain, cloud migration Saudi Arabia, AWS Saudi region migration, Oracle EBS migration AWS, Oracle database upgrade GCC, DevOps Bahrain, IT contracting Bahrain" />
+  <title>TrueCloud Arabia | AWS Migration Experts for Saudi Arabia, Bahrain &amp; the GCC</title>
+  <meta name="description" content="AWS migration specialists founded by an ex-AWS Level 5 Cloud Migration Consultant. Get ready for the new AWS Saudi Arabia Region: migrations from on-premises, other clouds or AWS Bahrain/UAE, plus Oracle EBS on AWS, for companies across the GCC." />
+  <meta name="keywords" content="AWS migration Saudi Arabia, AWS Saudi Arabia region, AWS migration partner Riyadh, AWS consultant Bahrain, cloud migration Saudi Arabia, AWS Saudi region migration, move from AWS Bahrain to Saudi region, Oracle EBS migration AWS, Oracle database upgrade GCC, DevOps Bahrain, IT contracting Bahrain" />
   <link rel="canonical" href="https://truecloudarabia.com/" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="TrueCloud Arabia | Cloud Migration &amp; Oracle Experts for the GCC" />
-  <meta property="og:description" content="Move to AWS in Bahrain, the UAE or Saudi Arabia with a team led by a former AWS engineer. Free consultation." />
+  <meta property="og:title" content="TrueCloud Arabia | AWS Migration Experts for Saudi Arabia &amp; the GCC" />
+  <meta property="og:description" content="Get ready for the new AWS Saudi Arabia Region with an ex-AWS migration consultant. Free migration assessment call." />
   <meta property="og:url" content="https://truecloudarabia.com/" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 48'%3E%3Cpath d='M14 40a11 11 0 0 1 1-21.9A15 15 0 0 1 44 22a9 9 0 0 1-1 18z' fill='%230A2540' stroke='%232DD4BF' stroke-width='4' stroke-linejoin='round'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -87,7 +87,8 @@
     .nav-mobile ul { position: absolute; right: 0; top: 54px; width: 230px; list-style: none; background: var(--navy); border: 1px solid rgba(45,212,191,0.25); border-radius: 10px; padding: 8px; }
     .nav-mobile li a { display: block; padding: 12px 14px; color: #fff; text-decoration: none; border-radius: 6px; }
     .nav-mobile li a:hover { background: rgba(45,212,191,0.1); }
-    @media (max-width: 960px) { .nav-links { display: none; } .nav-mobile { display: block; } }
+    .nav-links a { white-space: nowrap; }
+    @media (max-width: 1120px) { .nav-links { display: none; } .nav-mobile { display: block; } }
 
     /* ── Hero ── */
     #hero { position: relative; overflow: hidden; background: var(--navy); color: #fff; padding: 150px 0 0; }
@@ -118,6 +119,23 @@
     .dark { background: var(--navy); color: #fff; }
     .dark .tag { color: var(--accent); }
     .dark .intro { color: rgba(247,249,251,0.7); }
+
+
+    /* ── Saudi spotlight ── */
+    .paths { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-bottom: 28px; }
+    @media (max-width: 900px) { .paths { grid-template-columns: 1fr; } }
+    .path { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 28px 26px; }
+    .path .pill { display: inline-block; margin-bottom: 14px; }
+    .path h3 { font-family: var(--head); font-size: 1.25rem; margin-bottom: 10px; }
+    .path p { font-size: 0.94rem; color: var(--muted); }
+    .readiness { background: var(--navy); color: #fff; border-radius: 16px; padding: 36px 40px; display: grid; grid-template-columns: 1fr; gap: 24px; }
+    @media (max-width: 900px) { .readiness { grid-template-columns: 1fr; padding: 28px 22px; } }
+    .readiness h3 { font-family: var(--head); font-size: 1.4rem; margin-bottom: 8px; }
+    .readiness p { color: rgba(247,249,251,0.7); font-size: 0.95rem; }
+    .readiness .checks { margin-top: 0; grid-template-columns: repeat(3, 1fr); gap: 14px 28px; font-size: 0.94rem; }
+    @media (max-width: 900px) { .readiness .checks { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 600px) { .readiness .checks { grid-template-columns: 1fr; } }
+    .readiness .btn { grid-column: 1 / -1; justify-self: start; color: var(--navy); }
 
     /* ── Countries ── */
     .countries { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
@@ -260,16 +278,17 @@
         <div>TrueCloud<span>Arabia</span></div>
       </a>
       <ul class="nav-links">
+        <li><a href="#saudi">AWS Saudi Region</a></li>
         <li><a href="#services">Services</a></li>
         <li><a href="#gcc">Where we work</a></li>
         <li><a href="#oracle">Oracle</a></li>
-        <li><a href="#lawyerms">LawyerMS</a></li>
         <li><a href="#about">About</a></li>
-        <li><a href="#contact" class="btn btn-primary">Free consultation</a></li>
+        <li><a href="#contact" class="btn btn-primary">Free assessment</a></li>
       </ul>
       <details class="nav-mobile">
         <summary aria-label="Open menu"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary>
         <ul>
+          <li><a href="#saudi">AWS Saudi Region</a></li>
           <li><a href="#services">Services</a></li>
           <li><a href="#gcc">Where we work</a></li>
           <li><a href="#oracle">Oracle</a></li>
@@ -285,73 +304,116 @@
   <header id="hero">
     <div class="wrap">
       <div class="hero-inner">
-        <div class="eyebrow"><i></i>Bahrain-based · Serving the GCC</div>
-        <h1>Move to the cloud <em>without the risk.</em></h1>
-        <p class="hero-sub">Cloud migration, Oracle and database upgrades, and DevOps for companies in Bahrain, Saudi Arabia and across the GCC. Led by an ex-AWS Level 5 Cloud Migration Consultant, so your workloads land in the right AWS region from day one.</p>
+        <div class="eyebrow"><i></i>AWS Saudi Arabia Region · Launching December 2026</div>
+        <h1>Move to AWS <em>without the risk.</em></h1>
+        <p class="hero-sub">AWS migrations for companies in Saudi Arabia, Bahrain and across the GCC: from on-premises, from other clouds, or from AWS Bahrain and UAE into the new in-Kingdom region. Led by an ex-AWS Level 5 Cloud Migration Consultant.</p>
         <div class="hero-actions">
-          <a href="#contact" class="btn btn-primary">Book a free consultation</a>
+          <a href="#contact" class="btn btn-primary">Book a free AWS migration call</a>
           <a href="https://wa.me/97333786004?text=Hello%20TrueCloud%20Arabia%2C%20I%27d%20like%20to%20discuss%20a%20cloud%20project." class="btn btn-ghost" target="_blank" rel="noopener">
             <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20.5l1.6-5.4A8.5 8.5 0 1 1 21 11.5z"/></svg>
             WhatsApp us
           </a>
         </div>
-        <p class="hero-ar ar" lang="ar">شريكك الموثوق للانتقال إلى الحوسبة السحابية في البحرين والسعودية ودول الخليج</p>
+        <p class="hero-ar ar" lang="ar">انقل أنظمتك إلى منطقة AWS الجديدة في المملكة العربية السعودية بثقة وأمان</p>
       </div>
       <div class="proof">
         <div><strong>Ex-AWS, Level 5</strong><span>Founder &amp; cloud migration consultant</span></div>
         <div><strong>13+ years Oracle</strong><span>E-Business Suite &amp; database administration</span></div>
-        <div><strong>3 GCC AWS regions</strong><span>Bahrain · UAE · Saudi Arabia</span></div>
-        <div><strong>Bahrain W.L.L.</strong><span>Local company, GCC-wide delivery</span></div>
+        <div><strong>All GCC AWS regions</strong><span>Bahrain · UAE · Saudi Arabia (Dec 2026)</span></div>
+        <div><strong>Migration-only focus</strong><span>Assess, migrate, optimize on AWS</span></div>
       </div>
     </div>
   </header>
 
   <main>
 
+  <!-- AWS SAUDI REGION -->
+  <section id="saudi">
+    <div class="wrap">
+      <div class="head">
+        <p class="tag">New AWS region in Saudi Arabia</p>
+        <h2>Get ready for in-Kingdom AWS</h2>
+        <p class="intro">AWS says its first Saudi Arabia Region, with three Availability Zones, is on track to launch in December 2026. For many Saudi organisations it removes the last reason to keep data abroad. The companies that prepare now will move first.</p>
+      </div>
+      <div class="paths">
+        <article class="path">
+          <span class="pill">Path 1</span>
+          <h3>Already on AWS Bahrain or UAE?</h3>
+          <p>We check which of your services run in the new region, plan the move and replicate your data in-Kingdom, then cut over with minimal downtime. We'll also tell you honestly if you don't need to move.</p>
+        </article>
+        <article class="path">
+          <span class="pill">Path 2</span>
+          <h3>Still on-premises?</h3>
+          <p>We assess your servers, design a secure landing zone and migrate in planned waves using AWS Application Migration Service and AWS Database Migration Service.</p>
+        </article>
+        <article class="path">
+          <span class="pill">Path 3</span>
+          <h3>On another cloud?</h3>
+          <p>We compare costs side by side, map your services to their AWS equivalents and move workloads without disrupting your users.</p>
+        </article>
+      </div>
+      <div class="readiness">
+        <div>
+          <h3>Saudi region readiness checklist</h3>
+          <p>What we cover in every Saudi AWS migration assessment:</p>
+        </div>
+        <ul class="checks">
+          <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#2DD4BF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg>Data classification and PDPL residency</li>
+          <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#2DD4BF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg>NCA ECC &amp; CCC control mapping</li>
+          <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#2DD4BF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg>Day-one AWS service availability</li>
+          <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#2DD4BF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg>Multi-account landing zone design</li>
+          <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#2DD4BF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg>Disaster recovery to Bahrain or UAE</li>
+          <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#2DD4BF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg>Monthly AWS cost estimate</li>
+        </ul>
+        <a href="#contact" class="btn btn-primary" onclick="document.getElementById('service').value='AWS Saudi Region readiness'">Get a Saudi readiness assessment</a>
+      </div>
+    </div>
+  </section>
+
   <!-- SERVICES / OFFERS -->
   <section id="services" class="dark">
     <div class="wrap">
       <div class="head">
         <p class="tag">Services</p>
-        <h2>Clear offers. Fixed scope. No surprises.</h2>
-        <p class="intro">Start small with a free consultation, then pick the engagement that fits. Every project comes with a written scope and price before work starts.</p>
+        <h2>AWS migration, end to end</h2>
+        <p class="intro">Start with a free call, then pick the engagement that fits. Every project comes with a written scope and price before work starts.</p>
       </div>
       <div class="offers">
         <article class="offer featured">
           <span class="badge">Start here</span>
           <div class="icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#2DD4BF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div>
-          <h3>Cloud Readiness Assessment</h3>
-          <p>We review your servers, applications and databases, then hand you a migration plan with target architecture, timeline and monthly AWS cost estimate.</p>
-          <span class="who">For: companies still on-premises or in a local data center</span>
+          <h3>AWS Migration Assessment</h3>
+          <p>We review your servers, applications and databases, then hand you a migration plan with the right AWS region, target architecture, timeline and monthly cost estimate.</p>
+          <span class="who">For: anyone planning a move to AWS, including the Saudi region</span>
         </article>
         <article class="offer">
           <div class="icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#2DD4BF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19a4.5 4.5 0 1 0-1.4-8.8A6 6 0 0 0 4.5 12a3.5 3.5 0 0 0 1 7z"/><path d="M12 12v6m0-6-2.5 2.5M12 12l2.5 2.5"/></svg></div>
-          <h3>Cloud Migration</h3>
-          <p>Rehost, replatform or refactor servers and applications to AWS in Bahrain, the UAE or Saudi Arabia, with planned cutovers and minimal downtime.</p>
-          <span class="who">For: data center exits &amp; hardware refreshes</span>
+          <h3>AWS Migration</h3>
+          <p>Rehost, replatform or refactor to AWS in Saudi Arabia, Bahrain or the UAE using AWS Application Migration Service and DMS, with planned cutovers and minimal downtime.</p>
+          <span class="who">For: data center exits, cloud-to-cloud &amp; region moves</span>
         </article>
         <article class="offer">
           <div class="icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#2DD4BF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg></div>
-          <h3>Oracle EBS &amp; Database Upgrades</h3>
-          <p>Oracle E-Business Suite and database upgrades, patching and moves to AWS, done by a DBA with 13+ years on EBS.</p>
+          <h3>Oracle EBS &amp; Databases to AWS</h3>
+          <p>Move Oracle E-Business Suite and Oracle databases to Amazon EC2 or RDS, with upgrades and patching done by a DBA with 13+ years on EBS.</p>
           <span class="who">For: finance &amp; ERP teams on older releases</span>
         </article>
         <article class="offer">
           <div class="icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#2DD4BF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M17.5 14v7M14 17.5h7"/></svg></div>
-          <h3>Application Modernization</h3>
-          <p>Turn legacy apps into containerized, cloud-native services with automated deployments, monitoring and backups.</p>
+          <h3>Modernize on AWS</h3>
+          <p>After the move, turn legacy apps into containerized, cloud-native services on AWS with automated deployments, monitoring and backups.</p>
           <span class="who">For: apps that are hard to scale or update</span>
         </article>
         <article class="offer">
           <div class="icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#2DD4BF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg></div>
-          <h3>Custom Applications &amp; DevOps</h3>
-          <p>Web applications built for your process, plus CI/CD pipelines and infrastructure as code with Terraform.</p>
-          <span class="who">For: teams with manual processes or deployments</span>
+          <h3>DevOps &amp; Cost Optimization</h3>
+          <p>CI/CD pipelines, infrastructure as code with Terraform, and monthly reviews that cut your AWS bill after go-live.</p>
+          <span class="who">For: teams already running on AWS</span>
         </article>
         <article class="offer">
           <div class="icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#2DD4BF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-3.9 3.1-7 7-7"/><circle cx="18" cy="15" r="3"/><path d="M14.5 21c0-1.9 1.6-3.5 3.5-3.5s3.5 1.6 3.5 3.5"/></svg></div>
           <h3>IT Contracting</h3>
-          <p>Cloud engineers, DevOps engineers and Oracle DBAs on contract, for a project or to cover a gap in your team.</p>
+          <p>AWS engineers, DevOps engineers and Oracle DBAs on contract, for a migration project or to cover a gap in your team.</p>
           <span class="who">For: urgent projects &amp; team augmentation</span>
         </article>
       </div>
@@ -378,7 +440,7 @@
         </article>
         <article class="country">
           <div class="flagline"><h3>Saudi Arabia</h3><span class="pill">New AWS region</span></div>
-          <p>AWS's first in-Kingdom region opens in December 2026. We help you move workloads home and keep personal data in Saudi Arabia.</p>
+          <p>AWS's first in-Kingdom region is due in December 2026. We help you move workloads home and keep personal data in Saudi Arabia.</p>
           <ul>
             <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Saudi PDPL data residency</li>
             <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>NCA ECC &amp; CCC-aligned builds</li>
@@ -481,12 +543,12 @@
     <div class="wrap">
       <div class="head">
         <p class="tag">How we work</p>
-        <h2>From first call to cloud in four steps</h2>
+        <h2>From first call to AWS in four steps</h2>
       </div>
       <div class="steps">
-        <div class="step"><h3>Free consultation</h3><p>A 30-minute call to understand your systems, goals and deadlines.</p></div>
+        <div class="step"><h3>Free migration call</h3><p>A 30-minute call to understand your systems, target AWS region and deadlines.</p></div>
         <div class="step"><h3>Assess &amp; propose</h3><p>We review your environment and send a written plan with fixed scope and price.</p></div>
-        <div class="step"><h3>Migrate</h3><p>We build the landing zone, move workloads in planned waves, and test with your team.</p></div>
+        <div class="step"><h3>Migrate</h3><p>We build your AWS landing zone, move workloads in planned waves with AWS migration tools, and test with your team.</p></div>
         <div class="step"><h3>Run &amp; optimize</h3><p>Monitoring, backups, patching and monthly cost reviews, or a clean handover to your team.</p></div>
       </div>
     </div>
@@ -513,9 +575,10 @@
         <h2>Common questions</h2>
       </div>
       <div class="faq">
+        <details><summary>When does the AWS Saudi Arabia Region open?</summary><p>AWS says it is on track to launch in December 2026. You don't need to wait: we can assess your workloads and design your landing zone now, so you're ready to move as soon as it opens.</p></details>
+        <details><summary>We already run on AWS Bahrain. Should we move to the Saudi region?</summary><p>Not always. If you're in a regulated sector or process personal data of Saudi residents, residency rules may require it. If not, Bahrain may still be the right choice. We'll give you an honest recommendation either way.</p></details>
         <details><summary>Do you work with companies outside Bahrain?</summary><p>Yes. We're based in Bahrain and work with clients across Saudi Arabia, the UAE, Kuwait, Qatar and Oman, remotely and on-site for key milestones.</p></details>
-        <details><summary>Can our data stay inside Saudi Arabia?</summary><p>Yes. With AWS's in-Kingdom region we can design your environment so personal and sensitive data is stored in Saudi Arabia, in line with PDPL data residency requirements.</p></details>
-        <details><summary>We run Oracle E-Business Suite. Can it move to the cloud?</summary><p>Yes. EBS runs well on AWS when it's sized and set up correctly. We often combine the move with an R12.2 or database upgrade so you only go through one project.</p></details>
+                <details><summary>We run Oracle E-Business Suite. Can it move to the cloud?</summary><p>Yes. EBS runs well on AWS when it's sized and set up correctly. We often combine the move with an R12.2 or database upgrade so you only go through one project.</p></details>
         <details><summary>What does the free consultation include?</summary><p>A 30-minute call with our founder to understand your setup and goals. You'll leave with honest advice on next steps, whether or not you hire us.</p></details>
         <details><summary>Do you only work with AWS?</summary><p>AWS is our core platform. For Oracle workloads we also advise on Oracle Cloud options where they make more sense for your licences.</p></details>
       </div>
@@ -546,7 +609,7 @@
       </div>
 
       <div class="form">
-        <h3>Book a free consultation</h3>
+        <h3>Book a free AWS migration call</h3>
         <p>Takes one minute. Fields marked * are required.</p>
         <div class="row2">
           <div class="fg"><label for="fname">First name *</label><input type="text" id="fname" autocomplete="given-name" required /></div>
@@ -569,11 +632,13 @@
         <div class="fg"><label for="service">I'm interested in</label>
           <select id="service">
             <option value="">Select…</option>
-            <option>Cloud Readiness Assessment</option>
-            <option>Cloud Migration</option>
+            <option>AWS Saudi Region readiness</option>
+            <option>AWS Migration Assessment</option>
+            <option>AWS Migration</option>
             <option>Oracle EBS / Database Upgrade</option>
-            <option>Application Modernization</option>
-            <option>Custom Application / DevOps</option>
+            <option>Modernize on AWS</option>
+            <option>DevOps / Cost Optimization</option>
+            <option>Custom Application</option>
             <option>IT Contracting</option>
             <option>LawyerMS demo</option>
             <option>Something else</option>
@@ -600,13 +665,13 @@
             <div>TrueCloud<span>Arabia</span></div>
           </a>
           <p class="ar" lang="ar">تروكلاود العربية ذ.م.م</p>
-          <p>Cloud migration, Oracle and DevOps services for Bahrain, Saudi Arabia and the GCC.</p>
+          <p>AWS migration specialists for Saudi Arabia, Bahrain and the GCC.</p>
         </div>
         <div>
           <h5>Services</h5>
           <ul>
-            <li><a href="#services">Cloud Readiness Assessment</a></li>
-            <li><a href="#services">Cloud Migration</a></li>
+            <li><a href="#saudi">AWS Saudi Region readiness</a></li>
+            <li><a href="#services">AWS Migration</a></li>
             <li><a href="#oracle">Oracle EBS &amp; Database</a></li>
             <li><a href="#services">DevOps &amp; Custom Apps</a></li>
             <li><a href="#services">IT Contracting</a></li>
