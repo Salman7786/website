@@ -186,7 +186,11 @@
     .chip svg { width: 18px; height: 18px; }
 
     /* ── Product ── */
-    .product { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 44px; display: grid; grid-template-columns: 1.3fr 1fr; gap: 48px; align-items: center; }
+    .product { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 44px; display: grid; grid-template-columns: 1fr 1.35fr; gap: 48px; align-items: center; }
+    .product .checks { margin-top: 22px; gap: 10px; font-size: 0.94rem; }
+    .shot { display: block; border-radius: 12px; overflow: hidden; border: 1px solid var(--line); box-shadow: 0 18px 48px rgba(10,37,64,0.16); transition: transform .2s; }
+    .shot:hover { transform: translateY(-3px); }
+    .shot img { display: block; width: 100%; height: auto; }
     @media (max-width: 900px) { .product { grid-template-columns: 1fr; padding: 32px 24px; } }
     .product .mock { background: var(--mist); border-radius: 12px; border: 1px solid var(--line); padding: 18px; display: grid; gap: 10px; }
     .mock .bar { height: 12px; border-radius: 6px; background: var(--line); }
@@ -547,15 +551,18 @@
           <p class="tag">Our product</p>
           <h2>LawyerMS</h2>
           <p class="intro">Web-based practice management software for law firms, built and hosted by TrueCloud Arabia. Designed for firms in Bahrain and the GCC, with local support from our team.</p>
+          <ul class="checks">
+            <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg>Cases, clients and court hearings in one place</li>
+            <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg>Tasks and calendar, with overdue items flagged</li>
+            <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg>Fees, payments and expenses tracked in BHD</li>
+            <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg>Documents shared securely with clients</li>
+            <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg>Roles, permissions and a full audit log</li>
+          </ul>
           <p style="margin-top:26px"><a href="#contact" class="btn btn-primary" style="color:var(--navy)" onclick="document.getElementById('service').value='LawyerMS demo'">Request a demo</a></p>
         </div>
-        <div class="mock" aria-hidden="true">
-          <div class="bar" style="width:45%"></div>
-          <div class="row"><div></div><div></div><div></div></div>
-          <div class="row"><div></div><div></div><div></div></div>
-          <div class="row"><div></div><div></div><div></div></div>
-          <div class="row"><div></div><div></div><div></div></div>
-        </div>
+        <a class="shot" href="img/lawyerms-dashboard.png" target="_blank" rel="noopener">
+          <img src="img/lawyerms-dashboard.png" width="857" height="477" loading="lazy" alt="LawyerMS dashboard showing active cases, upcoming hearings, open and overdue tasks, outstanding fees in BHD, a payments and expenses chart, and recent case activity">
+        </a>
       </div>
     </div>
   </section>
